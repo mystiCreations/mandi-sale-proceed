@@ -16,11 +16,33 @@
 <div class="field full"><label>Agency name</label><input id="company" value=""></div><div class="field full"><label>Address / Mandi</label><input id="companyAddress" value=""></div>
 <div class="field"><label>Office phone</label><input id="officePhone" value="" inputmode="tel"></div><div class="field"><label>Mobile</label><input id="mobilePhone" value="" inputmode="tel"></div><div class="field"><label>Trademark</label><input id="trademark" value=""></div><div class="field"><label>Receipt label</label><input id="receiptLabel" value="Original"></div>
 <div class="field"><label>Default commission (%)</label><input id="defaultCommission" type="number" min="0" step="0.1" value="0"></div><div class="field"><label>Labour per Pati (₹)</label><input id="labourPerPati" type="number" min="0" step="0.01" value="0"></div><div class="field"><label>Default postage (₹)</label><input id="defaultPostage" type="number" min="0" step="0.01" value="0"></div><div class="field"><label>Next Watak No.</label><input id="nextWatak" type="number" min="1" value="1"></div>
-<div class="field full"><label>Terms & conditions (one per line)</label><textarea id="terms" rows="3"></textarea></div></div><button class="secondary" style="width:100%;margin-top:12px" onclick="saveSettings()">Save company settings</button></section>
+<div class="field full"><label>Terms & conditions (one per line)</label><textarea id="terms" rows="3">All disputes subject to Shopian Jurisdiction only.
+We are not responsible for damages/ shortage in contents or weight.
+Expenses have been charged according to our shop rules.</textarea></div></div><button class="secondary" style="width:100%;margin-top:12px" onclick="saveSettings()">Save company settings</button></section>
 <section class="card"><h2>Sale details</h2><div class="grid"><div class="field"><label>Customer name</label><input id="customer" placeholder="Customer name"></div><div class="field"><label>Address</label><input id="address" placeholder="Village / address"></div><div class="field"><label>Date</label><input id="date" type="date"></div><div class="field"><label>Truck / Wagon No.</label><input id="truck" placeholder="e.g. JK22"></div><div class="field"><label>Challan No.</label><input id="challan" inputmode="numeric"></div><div class="field"><label>Sub.Grw.</label><input id="subgroup" placeholder="e.g. AHS"></div></div></section>
 <section class="card"><h2>Apple item rows</h2><div id="items"></div><button class="secondary" style="width:100%" onclick="addItem()">＋ Add item row</button><p class="small">Each row prints into the original columns: Item, Variety, Quality, Pati, Dabba, Rate and Gross. Use the Variety field for text such as “DELICIOUS”; put G/5 or G/4 in Quality if you want it in that separate column.</p></section>
-<section class="card"><h2>Expenses & totals</h2><div class="grid"><div class="field"><label>Commission (%)</label><input id="commissionRate" type="number" min="0" step="0.1" value="0" oninput="renderTotals()"></div><div class="field"><label>Labour per Pati (₹)</label><input id="labourRate" type="number" min="0" step="0.01" value="0" oninput="renderTotals()"></div><div class="field"><label>Postage (₹)</label><input id="postage" type="number" min="0" step="0.01" value="0" oninput="renderTotals()"></div><div class="field"><label>Other expense label</label><input id="otherLabel" value="" placeholder="Optional (e.g. freight)"></div><div class="field"><label>Other expense amount (₹)</label><input id="otherExpense" type="number" min="0" step="0.01" value="0" oninput="renderTotals()"></div></div><div class="summary" style="margin-top:12px"><div class="stat"><span>Total Pati</span><strong id="totalPati">0</strong></div><div class="stat"><span>Total Dabba</span><strong id="totalDabba">0</strong></div><div class="stat"><span>Total Gross</span><strong id="totalGross">₹0.00</strong></div><div class="stat"><span>Total Expenses</span><strong id="totalExpenses">₹0.00</strong></div><div class="stat" style="grid-column:1/-1;background:#e9f5ee"><span>NET AMOUNT</span><strong id="netAmount">₹0.00</strong></div></div></section>
-<div class="actions" style="margin-bottom:13px"><button class="secondary" onclick="saveSale()">Save sale on this phone</button><button class="primary" onclick="preparePrint()">Preview / Save PDF</button></div>
+<section class="card">
+<h2>Other Expenses & Totals</h2>
+<div class="grid">
+<div class="field">
+<label>Other expense label</label>
+<input id="otherLabel" placeholder="e.g. Freight">
+</div>
+<div class="field">
+<label>Other expense amount (₹)</label>
+<input id="otherExpense" type="number" min="0" step="0.01" value="0" oninput="renderTotals()">
+</div>
+</div>
+<div class="summary" style="margin-top:12px">
+<div class="stat"><span>Total Pati</span><strong id="totalPati">0</strong></div>
+<div class="stat"><span>Total Dabba</span><strong id="totalDabba">0</strong></div>
+<div class="stat"><span>Total Gross</span><strong id="totalGross">₹0.00</strong></div>
+<div class="stat"><span>Total Expenses</span><strong id="totalExpenses">₹0.00</strong></div>
+<div class="stat" style="grid-column:1/-1;background:#e9f5ee">
+<span>NET AMOUNT</span><strong id="netAmount">₹0.00</strong>
+</div>
+</div>
+</section><div class="actions" style="margin-bottom:13px"><button class="secondary" onclick="saveSale()">Save sale on this phone</button><button class="primary" onclick="preparePrint()">Preview / Save PDF</button></div>
 <section class="card"><h2>Saved sales on this phone</h2><div id="savedList" class="small">No saved sales yet.</div></section></main>
 <div id="printSheet"><div class="receipt" id="receipt"></div></div>
 <script>
@@ -30,8 +52,21 @@ function today(){const d=new Date();return `${d.getFullYear()}-${String(d.getMon
 function addItem(d={}){const id=++itemCounter,el=document.createElement('div');el.className='itemrow';el.dataset.id=id;el.innerHTML=`<div class="rowhead"><span>Item ${id}</span><button type="button" class="danger" onclick="removeItem(${id})">Remove</button></div><div class="grid three"><div class="field"><label>Item</label><input data-f="item" value="${esc(d.item??'')}"></div><div class="field"><label>Variety</label><input data-f="variety" value="${esc(d.variety??'')}" placeholder="e.g. DELICIOUS"></div><div class="field"><label>Quality</label><input data-f="quality" value="${esc(d.quality??'')}" placeholder="e.g. G/5"></div><div class="field"><label>Pati</label><input data-f="pati" type="number" min="0" step="1" value="${d.pati??''}" oninput="renderTotals()"></div><div class="field"><label>Dabba</label><input data-f="dabba" type="number" min="0" step="1" value="${d.dabba??0}" oninput="renderTotals()"></div><div class="field"><label>Rate (₹)</label><input data-f="rate" type="number" min="0" step="0.01" value="${d.rate??''}" oninput="renderTotals()"></div></div>`;$('items').appendChild(el);renumberItems();renderTotals()}
 function renumberItems(){document.querySelectorAll('.itemrow .rowhead span').forEach((e,i)=>e.textContent='Item row '+(i+1))}function removeItem(id){const e=document.querySelector(`.itemrow[data-id="${id}"]`);if(e)e.remove();if(!$('items').children.length)addItem();renumberItems();renderTotals()}
 function getItems(){return [...document.querySelectorAll('.itemrow')].map(e=>{const o={};e.querySelectorAll('[data-f]').forEach(x=>o[x.dataset.f]=x.value.trim());['pati','dabba','rate'].forEach(k=>o[k]=Math.max(0,Number(o[k])||0));o.gross=o.pati*o.rate;return o})}
-function calc(){const items=getItems(),gross=items.reduce((a,x)=>a+x.gross,0),pati=items.reduce((a,x)=>a+x.pati,0),dabba=items.reduce((a,x)=>a+x.dabba,0),comm=gross*num('commissionRate')/100,labour=pati*num('labourRate'),postage=num('postage'),other=num('otherExpense'),expenses=comm+labour+postage+other;return{items,gross,pati,dabba,comm,labour,postage,other,expenses,net:gross-expenses,totalQty:pati+dabba}}
-function renderTotals(){const c=calc();$('totalPati').textContent=c.pati;$('totalDabba').textContent=c.dabba;$('totalGross').textContent='₹'+money(c.gross);$('totalExpenses').textContent='₹'+money(c.expenses);$('netAmount').textContent='₹'+money(c.net)}
+function calc(){
+const items=getItems();
+const gross=items.reduce((a,x)=>a+x.gross,0);
+const pati=items.reduce((a,x)=>a+x.pati,0);
+const dabba=items.reduce((a,x)=>a+x.dabba,0);
+const comm=gross*num('defaultCommission')/100;
+const labour=pati*num('labourPerPati');
+const postage=num('defaultPostage');
+const other=num('otherExpense');
+const expenses=comm+labour+postage+other;
+return {
+items,gross,pati,dabba,comm,labour,postage,other,
+expenses,net:gross-expenses,totalQty:pati+dabba
+};
+}function renderTotals(){const c=calc();$('totalPati').textContent=c.pati;$('totalDabba').textContent=c.dabba;$('totalGross').textContent='₹'+money(c.gross);$('totalExpenses').textContent='₹'+money(c.expenses);$('netAmount').textContent='₹'+money(c.net)}
 const settingIds=['company','companyAddress','officePhone','mobilePhone','trademark','receiptLabel','defaultCommission','labourPerPati','defaultPostage','nextWatak','terms'];function saveSettingsQuiet(){const s={};settingIds.forEach(k=>s[k]=$(k).value);localStorage.setItem('mandiSettingsV2',JSON.stringify(s))}function saveSettings(){saveSettingsQuiet();alert('Company settings saved on this phone.')}function loadSettings(){try{const s=JSON.parse(localStorage.getItem('mandiSettingsV2')||'{}');Object.entries(s).forEach(([k,v])=>{if($(k))$(k).value=v})}catch(e){}$('commissionRate').value=$('defaultCommission').value;$('labourRate').value=$('labourPerPati').value;$('postage').value=$('defaultPostage').value}
 function getSale(){return{id:Date.now(),company:val('company'),companyAddress:val('companyAddress'),officePhone:val('officePhone'),mobilePhone:val('mobilePhone'),trademark:val('trademark'),receiptLabel:val('receiptLabel'),customer:val('customer'),address:val('address'),date:val('date'),truck:val('truck'),challan:val('challan'),subgroup:val('subgroup'),watak:val('nextWatak'),terms:val('terms'),commissionRate:num('commissionRate'),labourRate:num('labourRate'),postage:num('postage'),otherLabel:val('otherLabel'),otherExpense:num('otherExpense'),...calc()}}
 function saveSale(){const s=getSale();if(!s.customer){alert('Please enter customer name first.');return}let list=[];try{list=JSON.parse(localStorage.getItem('mandiSales')||'[]')}catch(e){}list.unshift(s);localStorage.setItem('mandiSales',JSON.stringify(list.slice(0,200)));$('nextWatak').value=(Number($('nextWatak').value)||0)+1;saveSettingsQuiet();renderSaved();alert('Sale saved on this phone.')}function renderSaved(){let list=[];try{list=JSON.parse(localStorage.getItem('mandiSales')||'[]')}catch(e){}const root=$('savedList');root.innerHTML='';if(!list.length){root.textContent='No saved sales yet.';return}list.slice(0,25).forEach(s=>{const b=document.createElement('button');b.className='secondary';b.innerHTML=`${esc(s.customer)} · ${esc(s.date)} · ₹${money(s.net)}<br><span class="small">Watak ${esc(s.watak)}</span>`;b.onclick=()=>loadSale(s);root.appendChild(b)})}
