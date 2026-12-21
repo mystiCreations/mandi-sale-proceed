@@ -2,7 +2,7 @@
   "name": "Mandi Sale Proceed by Mystic Creations",
   "short_name": "Mandi Proceed",
   "description": "Create mandi sale proceeds and save receipts as PDF.",
-  "start_url": "./index.html",
+  "start_url": "./",
   "scope": "./",
   "display": "standalone",
   "orientation": "portrait",
