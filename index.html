@@ -1,236 +1,77 @@
 <!doctype html>
 <html lang="en">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#176b43"><meta name="description" content="Mobile-friendly Mandi Sale Proceed and PDF generator by Mystic Creations"><link rel="manifest" href="manifest.json"><link rel="apple-touch-icon" href="icon-192.png">
-<title>Mandi Sale Proceed</title>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#176b43">
+<meta name="description" content="Mobile-friendly Mandi Sale Proceed PDF generator by Mystic Creations">
+<title>Mandi Sale Proceed | Mystic Creations</title>
 <style>
-:root{--green:#176b43;--pale:#e9f5ee;--ink:#17211b;--muted:#66736b;--line:#d9e1dc;--bg:#f4f7f5}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.4 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}header{background:var(--green);color:#fff;padding:16px;position:sticky;top:0;z-index:3}header h1{font-size:21px;margin:0}header p{font-size:13px;margin:4px 0 0}main{max-width:850px;margin:auto;padding:14px}.card{background:white;border:1px solid var(--line);border-radius:15px;padding:15px;margin-bottom:13px}.card h2{font-size:17px;margin:0 0 12px}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.field{display:flex;flex-direction:column;gap:5px;min-width:0}.full{grid-column:1/-1}label{font-size:13px;font-weight:650;color:#3d4a42}input,textarea{width:100%;min-width:0;border:1px solid #cbd6ce;border-radius:10px;padding:11px;background:#fff;color:var(--ink);font:inherit;font-size:16px}button{border:0;border-radius:11px;padding:12px 14px;font:inherit;font-weight:700;cursor:pointer}.primary{background:var(--green);color:#fff}.secondary{background:var(--pale);color:var(--green)}.danger{background:#fff0ef;color:#a12620}.actions{display:grid;grid-template-columns:1fr 1fr;gap:9px}.itemrow{border:1px solid var(--line);border-radius:12px;padding:11px;margin:10px 0}.rowhead{display:flex;justify-content:space-between;align-items:center;font-weight:750;margin-bottom:10px}.summary{display:grid;grid-template-columns:1fr 1fr;gap:9px}.stat{background:#f5f8f6;border-radius:10px;padding:11px}.stat span{display:block;color:var(--muted);font-size:12px}.stat strong{font-size:17px;overflow-wrap:anywhere}.small{font-size:12px;color:var(--muted)}#savedList button{display:block;width:100%;text-align:left;margin:5px 0}.notice{background:#fff8df;border:1px solid #eadca8;border-radius:10px;padding:10px;font-size:13px;margin-bottom:12px}
-#printSheet{display:none}.receipt{font:9px Arial,sans-serif;color:#111;width:100%}.r-head{text-align:center;position:relative;padding:1px 0 4px}.r-mark{position:absolute;left:0;top:0;font-weight:bold}.r-original{position:absolute;right:0;top:0;font-weight:bold}.r-company{font-size:16px;font-weight:bold;color:#159447}.r-address{font-size:10px;color:#a020a0}.r-phone{font-size:9px}.r-title{text-align:center;font-weight:bold;border-top:1px solid #999;border-bottom:1px solid #999;margin:3px 0;padding:3px}.r-info{display:grid;grid-template-columns:1fr 1fr;gap:3px 12px;padding:4px 0}.r-info .info-line{display:flex;gap:4px;min-width:0}.r-info b{white-space:nowrap}.r-info .right{justify-content:space-between}.r-info .right b{min-width:92px}.r-table{border-collapse:collapse;width:100%;margin-top:4px;table-layout:fixed}.r-table th,.r-table td{padding:4px 3px;vertical-align:top;border:0;text-align:left;overflow-wrap:anywhere}.r-table thead{border-bottom:1px solid #777;border-top:1px solid #777}.r-table th{font-size:8px;color:#a22;font-weight:bold}.r-table .num{text-align:right;white-space:nowrap}.r-table tbody tr{height:20px}.r-table tfoot td{border-top:1px solid #777;font-weight:bold}.r-table .expense-head{padding-left:8px}.r-summary{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}.r-totalrows{padding-left:8px}.r-totalrow{display:flex;justify-content:space-between;gap:6px;margin:4px 0}.r-net{font-weight:bold;font-size:12px;border-top:1px solid #888;padding-top:5px;margin-top:6px;color:#a020a0}.r-words{margin:8px 0;color:#2446a1;font-weight:bold}.r-terms{border-top:1px solid #aaa;padding-top:5px;font-size:8px;line-height:1.45}.r-footer{display:flex;justify-content:space-between;align-items:end;margin-top:18px}.r-software{border-top:1px solid #aaa;margin-top:8px;padding-top:4px;font-size:7px;color:#a020a0}
-@media(min-width:650px){main{padding:22px}.grid.three{grid-template-columns:repeat(3,minmax(0,1fr))}}
-@media print{@page{size:A4 portrait;margin:9mm}body{background:white;font:9px Arial,sans-serif}header,main{display:none!important}#printSheet{display:block!important}.receipt{font-size:9px}.r-table th{font-size:7.5px}.r-table th,.r-table td{padding:3px 2px}}
-</style></head><body>
+:root{--green:#176b43;--pale:#e9f5ee;--ink:#17211b;--muted:#66736b;--line:#d9e1dc;--bg:#f4f7f5}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.4 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}header{background:var(--green);color:#fff;padding:16px;position:sticky;top:0;z-index:3}header h1{font-size:21px;margin:0}header p{font-size:13px;margin:4px 0 0}main{max-width:850px;margin:auto;padding:14px}.card{background:#fff;border:1px solid var(--line);border-radius:15px;padding:15px;margin-bottom:13px}.card h2{font-size:17px;margin:0 0 12px}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.grid.three{grid-template-columns:repeat(3,minmax(0,1fr))}.field{display:flex;flex-direction:column;gap:5px;min-width:0}.full{grid-column:1/-1}label{font-size:13px;font-weight:650;color:#3d4a42}input,textarea{width:100%;min-width:0;border:1px solid #cbd6ce;border-radius:10px;padding:11px;background:#fff;color:var(--ink);font:inherit;font-size:16px}textarea{resize:vertical}button{border:0;border-radius:11px;padding:12px 14px;font:inherit;font-weight:700;cursor:pointer}.primary{background:var(--green);color:#fff}.secondary{background:var(--pale);color:var(--green)}.danger{background:#fff0ef;color:#a12620;padding:8px 10px}.actions{display:grid;grid-template-columns:1fr 1fr;gap:9px}.itemrow{border:1px solid var(--line);border-radius:12px;padding:11px;margin:10px 0}.rowhead{display:flex;justify-content:space-between;align-items:center;font-weight:750;margin-bottom:10px}.summary{display:grid;grid-template-columns:1fr 1fr;gap:9px}.stat{background:#f5f8f6;border-radius:10px;padding:11px}.stat span{display:block;color:var(--muted);font-size:12px}.stat strong{font-size:17px;overflow-wrap:anywhere}.small{font-size:12px;color:var(--muted)}#savedList button{display:block;width:100%;text-align:left;margin:5px 0}.notice{background:#fff8df;border:1px solid #eadca8;border-radius:10px;padding:10px;font-size:13px;margin-bottom:12px}#printSheet{display:none}.receipt{font:9px Arial,sans-serif;color:#111;width:100%}.r-head{text-align:center;position:relative;padding:1px 0 4px}.r-mark{position:absolute;left:0;top:0;font-weight:bold}.r-original{position:absolute;right:0;top:0;font-weight:bold}.r-company{font-size:16px;font-weight:bold;color:#159447}.r-address{font-size:10px;color:#a020a0}.r-phone{font-size:9px}.r-title{text-align:center;font-weight:bold;border-top:1px solid #999;border-bottom:1px solid #999;margin:3px 0;padding:3px}.r-info{display:grid;grid-template-columns:1fr 1fr;gap:3px 12px;padding:4px 0}.info-line{display:flex;gap:4px;min-width:0}.info-line b{white-space:nowrap}.info-line.right{justify-content:space-between}.info-line.right b{min-width:92px}.r-table{border-collapse:collapse;width:100%;margin-top:4px;table-layout:fixed}.r-table th,.r-table td{padding:4px 3px;vertical-align:top;border:0;text-align:left;overflow-wrap:anywhere}.r-table thead{border-bottom:1px solid #777;border-top:1px solid #777}.r-table th{font-size:8px;color:#a22;font-weight:bold}.r-table .num{text-align:right;white-space:nowrap}.r-table tbody tr{height:20px}.r-table tfoot td{border-top:1px solid #777;font-weight:bold}.r-summary{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}.r-totalrows{padding-left:8px}.r-totalrow{display:flex;justify-content:space-between;gap:6px;margin:4px 0}.r-expense-title{font-weight:bold;border-bottom:1px solid #aaa;padding-bottom:3px;margin-bottom:4px}.r-net{font-weight:bold;font-size:12px;border-top:1px solid #888;padding-top:5px;margin-top:6px;color:#a020a0}.r-words{margin:8px 0;color:#2446a1;font-weight:bold}.r-terms{border-top:1px solid #aaa;padding-top:5px;font-size:8px;line-height:1.45}.r-footer{display:flex;justify-content:space-between;align-items:end;margin-top:18px}.r-software{border-top:1px solid #aaa;margin-top:8px;padding-top:4px;font-size:7px;color:#a020a0}
+@media(max-width:480px){.grid.three{grid-template-columns:repeat(2,minmax(0,1fr))}.r-info{gap:3px 6px}.actions{grid-template-columns:1fr}.card{padding:12px}}
+@media print{@page{size:A4 portrait;margin:9mm}body{background:#fff;font:9px Arial,sans-serif}header,main{display:none!important}#printSheet{display:block!important}.receipt{font-size:9px}.r-table th{font-size:7.5px}.r-table th,.r-table td{padding:3px 2px}.r-summary{break-inside:avoid}.r-terms,.r-footer{break-inside:avoid}}
+</style>
+</head>
+<body>
 <header><h1>🍎 Mandi Sale Proceed</h1><p>Mobile-friendly entry · Accurate totals · Save receipt as PDF</p></header>
 <main>
-<div class="notice">This version follows the layout and fields in your original sale-proceed PDF. Tap <b>Preview / Save PDF</b>, then select <b>Save as PDF</b> in your phone's print options.</div>
+<div class="notice">Set your agency details and default deductions once in Company Setup. Commission, freight, labour and postage are not repeated in Sale Details. Use <b>Preview / Save PDF</b>, then choose <b>Save as PDF</b> in your phone's print menu.</div>
 <section class="card"><h2>Company setup</h2><div class="grid">
-<div class="field full"><label>Agency name</label><input id="company" value=""></div><div class="field full"><label>Address / Mandi</label><input id="companyAddress" value=""></div>
-<div class="field"><label>Office phone</label><input id="officePhone" value="" inputmode="tel"></div><div class="field"><label>Mobile</label><input id="mobilePhone" value="" inputmode="tel"></div><div class="field"><label>Trademark</label><input id="trademark" value=""></div><div class="field"><label>Receipt label</label><input id="receiptLabel" value="Original"></div>
-<div class="field"><label>Default commission (%)</label><input id="defaultCommission" type="number" min="0" step="0.1" value="0"></div><div class="field"><label>Labour per Pati (₹)</label><input id="labourPerPati" type="number" min="0" step="0.01" value="0"></div><div class="field"><label>Default postage (₹)</label><input id="defaultPostage" type="number" min="0" step="0.01" value="0"></div><div class="field"><label>Next Watak No.</label><input id="nextWatak" type="number" min="1" value="1"></div>
-<div class="field full"><label>Terms & conditions (one per line)</label><textarea id="terms" rows="3">All disputes subject to Shopian Jurisdiction only.
-We are not responsible for damages/ shortage in contents or weight.
-Expenses have been charged according to our shop rules.</textarea></div></div><button class="secondary" style="width:100%;margin-top:12px" onclick="saveSettings()">Save company settings</button></section>
-<section class="card"><h2>Sale details</h2><div class="grid"><div class="field"><label>Customer name</label><input id="customer" placeholder="Customer name"></div><div class="field"><label>Address</label><input id="address" placeholder="Village / address"></div><div class="field"><label>Date</label><input id="date" type="date"></div><div class="field"><label>Truck / Wagon No.</label><input id="truck" placeholder="e.g. JK22"></div><div class="field"><label>Challan No.</label><input id="challan" inputmode="numeric"></div><div class="field"><label>Sub.Grw.</label><input id="subgroup" placeholder="e.g. AHS"></div></div></section>
-<section class="card"><h2>Apple item rows</h2><div id="items"></div><button class="secondary" style="width:100%" onclick="addItem()">＋ Add item row</button><p class="small">Each row prints into the original columns: Item, Variety, Quality, Pati, Dabba, Rate and Gross. Use the Variety field for text such as “DELICIOUS”; put G/5 or G/4 in Quality if you want it in that separate column.</p></section>
-<section class="card">
-<h2>Other Expenses & Totals</h2>
-<div class="grid">
-<div class="field">
-<label>Other expense label</label>
-<input id="otherLabel" placeholder="e.g. Freight">
-</div>
-<div class="field">
-<label>Other expense amount (₹)</label>
-<input id="otherExpense" type="number" min="0" step="0.01" value="0" oninput="renderTotals()">
-</div>
-</div>
-<div class="summary" style="margin-top:12px">
-<div class="stat"><span>Total Pati</span><strong id="totalPati">0</strong></div>
-<div class="stat"><span>Total Dabba</span><strong id="totalDabba">0</strong></div>
-<div class="stat"><span>Total Gross</span><strong id="totalGross">₹0.00</strong></div>
-<div class="stat"><span>Total Expenses</span><strong id="totalExpenses">₹0.00</strong></div>
-<div class="stat" style="grid-column:1/-1;background:#e9f5ee">
-<span>NET AMOUNT</span><strong id="netAmount">₹0.00</strong>
-</div>
-</div>
-</section><div class="actions" style="margin-bottom:13px"><button class="secondary" onclick="saveSale()">Save sale on this phone</button><button class="primary" onclick="preparePrint()">Preview / Save PDF</button></div>
-<section class="card"><h2>Saved sales on this phone</h2><div id="savedList" class="small">No saved sales yet.</div></section></main>
+<div class="field full"><label>Agency name</label><input id="company" placeholder="Your agency name"></div>
+<div class="field full"><label>Address / Mandi</label><input id="companyAddress" placeholder="Mandi and address"></div>
+<div class="field"><label>Office phone</label><input id="officePhone" inputmode="tel" placeholder="Office phone"></div>
+<div class="field"><label>Mobile</label><input id="mobilePhone" inputmode="tel" placeholder="Mobile number"></div>
+<div class="field"><label>Trademark</label><input id="trademark" placeholder="Trademark"></div>
+<div class="field"><label>Receipt label</label><input id="receiptLabel" value="Original"></div>
+<div class="field"><label>Default commission (%)</label><input id="defaultCommission" type="number" min="0" step="0.1" value="6"></div>
+<div class="field"><label>Freight per Pati (₹)</label><input id="freightPerPati" type="number" min="0" step="0.01" value="0"></div>
+<div class="field"><label>Labour per Pati (₹)</label><input id="labourPerPati" type="number" min="0" step="0.01" value="5"></div>
+<div class="field"><label>Default postage (₹)</label><input id="defaultPostage" type="number" min="0" step="0.01" value="10"></div>
+<div class="field"><label>Next Watak No.</label><input id="nextWatak" type="number" min="1" step="1" value="1"></div>
+<div class="field full"><label>Terms & conditions (one per line)</label><textarea id="terms" rows="4">All disputes subject to Shopian Jurisdiction only.&#10;We are not responsible for damages/ shortage in contents or weight.&#10;Expenses have been charged according to our shop rules.</textarea></div>
+</div><button class="secondary" style="width:100%;margin-top:12px" onclick="saveSettings()">Save company settings</button></section>
+<section class="card"><h2>Sale details</h2><div class="grid">
+<div class="field"><label>Customer name</label><input id="customer" placeholder="Customer name"></div>
+<div class="field"><label>Address</label><input id="address" placeholder="Village / address"></div>
+<div class="field"><label>Date</label><input id="date" type="date"></div>
+<div class="field"><label>Truck / Wagon No.</label><input id="truck" placeholder="e.g. JK22"></div>
+<div class="field"><label>Challan No.</label><input id="challan" inputmode="numeric"></div>
+<div class="field"><label>Sub.Grw.</label><input id="subgroup" placeholder="e.g. AHS"></div>
+</div></section>
+<section class="card"><h2>Apple item rows / Lots</h2><div id="items"></div><button class="secondary" style="width:100%" onclick="addItem()">＋ Add item row / lot</button><p class="small">Add a separate row for every lot, variety or grade that has a different rate. For example, Lot A G/4 and Lot A G/5 can have different rates, and Lot B SF/5 can be another row. Each row has its own quantity and rate.</p></section>
+<section class="card"><h2>Other expense (optional)</h2><div class="grid"><div class="field"><label>Other expense label</label><input id="otherLabel" placeholder="Optional (e.g. loading)" oninput="renderTotals()"></div><div class="field"><label>Other expense amount (₹)</label><input id="otherExpense" type="number" min="0" step="0.01" value="0" oninput="renderTotals()"></div></div><p class="small">Commission, freight, labour and postage are calculated from Company Setup automatically.</p></section>
+<section class="card"><h2>Live totals</h2><div class="summary"><div class="stat"><span>Total Pati</span><strong id="totalPati">0</strong></div><div class="stat"><span>Total Dabba</span><strong id="totalDabba">0</strong></div><div class="stat"><span>Total Quantity</span><strong id="totalQty">0</strong></div><div class="stat"><span>Total Gross</span><strong id="totalGross">₹0.00</strong></div><div class="stat"><span>Total Expenses</span><strong id="totalExpenses">₹0.00</strong></div><div class="stat" style="background:#e9f5ee"><span>NET AMOUNT</span><strong id="netAmount">₹0.00</strong></div></div></section>
+<div class="actions" style="margin-bottom:13px"><button class="secondary" onclick="saveSale()">Save sale on this phone</button><button class="primary" onclick="preparePrint()">Preview / Save PDF</button></div>
+<section class="card"><h2>Saved sales on this phone</h2><div id="savedList" class="small">No saved sales yet.</div></section>
+</main>
 <div id="printSheet"><div class="receipt" id="receipt"></div></div>
 <script>
-const $=id=>document.getElementById(id),money=n=>Number(n||0).toLocaleString('en-IN',{minimumFractionDigits:2,maximumFractionDigits:2}),val=id=>$(id).value.trim(),num=id=>Math.max(0,Number($(id).value)||0);let itemCounter=0;
+const $=id=>document.getElementById(id), money=n=>Number(n||0).toLocaleString('en-IN',{minimumFractionDigits:2,maximumFractionDigits:2}), val=id=>$(id).value.trim(), num=id=>Math.max(0,Number($(id).value)||0);
+const SETTINGS_KEY='mysticMandiSettings_v3', SALES_KEY='mysticMandiSales_v3';let itemCounter=0;
 function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
-function today(){const d=new Date();return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`} $('date').value=today();
-function addItem(d={}){const id=++itemCounter,el=document.createElement('div');el.className='itemrow';el.dataset.id=id;el.innerHTML=`<div class="rowhead"><span>Item ${id}</span><button type="button" class="danger" onclick="removeItem(${id})">Remove</button></div><div class="grid three"><div class="field"><label>Item</label><input data-f="item" value="${esc(d.item??'')}"></div><div class="field"><label>Variety</label><input data-f="variety" value="${esc(d.variety??'')}" placeholder="e.g. DELICIOUS"></div><div class="field"><label>Quality</label><input data-f="quality" value="${esc(d.quality??'')}" placeholder="e.g. G/5"></div><div class="field"><label>Pati</label><input data-f="pati" type="number" min="0" step="1" value="${d.pati??''}" oninput="renderTotals()"></div><div class="field"><label>Dabba</label><input data-f="dabba" type="number" min="0" step="1" value="${d.dabba??0}" oninput="renderTotals()"></div><div class="field"><label>Rate (₹)</label><input data-f="rate" type="number" min="0" step="0.01" value="${d.rate??''}" oninput="renderTotals()"></div></div>`;$('items').appendChild(el);renumberItems();renderTotals()}
-function renumberItems(){document.querySelectorAll('.itemrow .rowhead span').forEach((e,i)=>e.textContent='Item row '+(i+1))}function removeItem(id){const e=document.querySelector(`.itemrow[data-id="${id}"]`);if(e)e.remove();if(!$('items').children.length)addItem();renumberItems();renderTotals()}
+function today(){const d=new Date();return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`}
+$('date').value=today();
+function addItem(d={}){const id=++itemCounter,el=document.createElement('div');el.className='itemrow';el.dataset.id=id;el.innerHTML=`<div class="rowhead"><span>Item row ${id}</span><button type="button" class="danger" onclick="removeItem(${id})">Remove</button></div><div class="grid three"><div class="field"><label>Item</label><input data-f="item" value="${esc(d.item??'APPLE')}"></div><div class="field"><label>Lot</label><input data-f="lot" value="${esc(d.lot??'')}" placeholder="e.g. LOT A"></div><div class="field"><label>Variety</label><input data-f="variety" value="${esc(d.variety??'')}" placeholder="e.g. DELICIOUS"></div><div class="field"><label>Quality / Grade</label><input data-f="quality" value="${esc(d.quality??'')}" placeholder="e.g. G/5"></div><div class="field"><label>Pati</label><input data-f="pati" type="number" min="0" step="1" value="${d.pati??''}" oninput="renderTotals()"></div><div class="field"><label>Dabba</label><input data-f="dabba" type="number" min="0" step="1" value="${d.dabba??0}" oninput="renderTotals()"></div><div class="field"><label>Rate per Pati (₹)</label><input data-f="rate" type="number" min="0" step="0.01" value="${d.rate??''}" oninput="renderTotals()"></div></div>`;$('items').appendChild(el);renumberItems();renderTotals()}
+function renumberItems(){document.querySelectorAll('.itemrow .rowhead span').forEach((e,i)=>e.textContent='Item row '+(i+1))}
+function removeItem(id){const e=document.querySelector(`.itemrow[data-id="${id}"]`);if(e)e.remove();if(!$('items').children.length)addItem();renumberItems();renderTotals()}
 function getItems(){return [...document.querySelectorAll('.itemrow')].map(e=>{const o={};e.querySelectorAll('[data-f]').forEach(x=>o[x.dataset.f]=x.value.trim());['pati','dabba','rate'].forEach(k=>o[k]=Math.max(0,Number(o[k])||0));o.gross=o.pati*o.rate;return o})}
-function calc(){
-const items=getItems();
-const gross=items.reduce((a,x)=>a+x.gross,0);
-const pati=items.reduce((a,x)=>a+x.pati,0);
-const dabba=items.reduce((a,x)=>a+x.dabba,0);
-const comm=gross*num('defaultCommission')/100;
-const labour=pati*num('labourPerPati');
-const postage=num('defaultPostage');
-const other=num('otherExpense');
-const expenses=comm+labour+postage+other;
-return {
-items,gross,pati,dabba,comm,labour,postage,other,
-expenses,net:gross-expenses,totalQty:pati+dabba
-};
-}function renderTotals(){const c=calc();$('totalPati').textContent=c.pati;$('totalDabba').textContent=c.dabba;$('totalGross').textContent='₹'+money(c.gross);$('totalExpenses').textContent='₹'+money(c.expenses);$('netAmount').textContent='₹'+money(c.net)}
-const settingIds=['company','companyAddress','officePhone','mobilePhone','trademark','receiptLabel','defaultCommission','labourPerPati','defaultPostage','nextWatak','terms'];function saveSettingsQuiet(){const s={};settingIds.forEach(k=>s[k]=$(k).value);localStorage.setItem('mandiSettingsV2',JSON.stringify(s))}function saveSettings(){saveSettingsQuiet();alert('Company settings saved on this phone.')}function loadSettings(){try{const s=JSON.parse(localStorage.getItem('mandiSettingsV2')||'{}');Object.entries(s).forEach(([k,v])=>{if($(k))$(k).value=v})}catch(e){}$('commissionRate').value=$('defaultCommission').value;$('labourRate').value=$('labourPerPati').value;$('postage').value=$('defaultPostage').value}
-function getSale(){return{id:Date.now(),company:val('company'),companyAddress:val('companyAddress'),officePhone:val('officePhone'),mobilePhone:val('mobilePhone'),trademark:val('trademark'),receiptLabel:val('receiptLabel'),customer:val('customer'),address:val('address'),date:val('date'),truck:val('truck'),challan:val('challan'),subgroup:val('subgroup'),watak:val('nextWatak'),terms:val('terms'),commissionRate:num('commissionRate'),labourRate:num('labourRate'),postage:num('postage'),otherLabel:val('otherLabel'),otherExpense:num('otherExpense'),...calc()}}
-function saveSale(){const s=getSale();if(!s.customer){alert('Please enter customer name first.');return}let list=[];try{list=JSON.parse(localStorage.getItem('mandiSales')||'[]')}catch(e){}list.unshift(s);localStorage.setItem('mandiSales',JSON.stringify(list.slice(0,200)));$('nextWatak').value=(Number($('nextWatak').value)||0)+1;saveSettingsQuiet();renderSaved();alert('Sale saved on this phone.')}function renderSaved(){let list=[];try{list=JSON.parse(localStorage.getItem('mandiSales')||'[]')}catch(e){}const root=$('savedList');root.innerHTML='';if(!list.length){root.textContent='No saved sales yet.';return}list.slice(0,25).forEach(s=>{const b=document.createElement('button');b.className='secondary';b.innerHTML=`${esc(s.customer)} · ${esc(s.date)} · ₹${money(s.net)}<br><span class="small">Watak ${esc(s.watak)}</span>`;b.onclick=()=>loadSale(s);root.appendChild(b)})}
-function loadSale(s){['company','companyAddress','officePhone','mobilePhone','trademark','receiptLabel','customer','address','date','truck','challan','subgroup','nextWatak','terms'].forEach(k=>{if($(k))$(k).value=s[k]??''});$('commissionRate').value=s.commissionRate??6;$('labourRate').value=s.labourRate??5;$('postage').value=s.postage??10;$('otherLabel').value=s.otherLabel||'';$('otherExpense').value=s.otherExpense||0;$('items').innerHTML='';itemCounter=0;(s.items||[]).forEach(x=>addItem(x));if(!$('items').children.length)addItem();renderTotals();window.scrollTo({top:0,behavior:'smooth'})}
+function calc(){const items=getItems(),gross=items.reduce((a,x)=>a+x.gross,0),pati=items.reduce((a,x)=>a+x.pati,0),dabba=items.reduce((a,x)=>a+x.dabba,0),totalQty=pati+dabba,commission=gross*num('defaultCommission')/100,freight=pati*num('freightPerPati'),labour=pati*num('labourPerPati'),postage=num('defaultPostage'),other=num('otherExpense'),expenses=commission+freight+labour+postage+other;return{items,gross,pati,dabba,totalQty,commission,freight,labour,postage,other,expenses,net:gross-expenses}}
+function renderTotals(){const c=calc();$('totalPati').textContent=c.pati;$('totalDabba').textContent=c.dabba;$('totalQty').textContent=c.totalQty;$('totalGross').textContent='₹'+money(c.gross);$('totalExpenses').textContent='₹'+money(c.expenses);$('netAmount').textContent='₹'+money(c.net)}
+const settingIds=['company','companyAddress','officePhone','mobilePhone','trademark','receiptLabel','defaultCommission','freightPerPati','labourPerPati','defaultPostage','nextWatak','terms'];
+function saveSettingsQuiet(){const s={};settingIds.forEach(k=>s[k]=$(k).value);localStorage.setItem(SETTINGS_KEY,JSON.stringify(s))}
+function saveSettings(){saveSettingsQuiet();alert('Company settings saved on this phone.')}
+function loadSettings(){try{const s=JSON.parse(localStorage.getItem(SETTINGS_KEY)||'{}');Object.entries(s).forEach(([k,v])=>{if($(k))$(k).value=v})}catch(e){}}
+function getSale(){return{id:Date.now(),company:val('company'),companyAddress:val('companyAddress'),officePhone:val('officePhone'),mobilePhone:val('mobilePhone'),trademark:val('trademark'),receiptLabel:val('receiptLabel'),customer:val('customer'),address:val('address'),date:val('date'),truck:val('truck'),challan:val('challan'),subgroup:val('subgroup'),watak:val('nextWatak'),terms:val('terms'),defaultCommission:num('defaultCommission'),freightPerPati:num('freightPerPati'),labourPerPati:num('labourPerPati'),defaultPostage:num('defaultPostage'),otherLabel:val('otherLabel'),otherExpense:num('otherExpense'),...calc()}}
+function saveSale(){const s=getSale();if(!s.customer){alert('Please enter customer name first.');return}let list=[];try{list=JSON.parse(localStorage.getItem(SALES_KEY)||'[]')}catch(e){}list.unshift(s);localStorage.setItem(SALES_KEY,JSON.stringify(list.slice(0,200)));$('nextWatak').value=(Number($('nextWatak').value)||0)+1;saveSettingsQuiet();renderSaved();alert('Sale saved on this phone.')}
+function renderSaved(){let list=[];try{list=JSON.parse(localStorage.getItem(SALES_KEY)||'[]')}catch(e){}const root=$('savedList');root.innerHTML='';if(!list.length){root.textContent='No saved sales yet.';return}list.slice(0,25).forEach(s=>{const b=document.createElement('button');b.className='secondary';b.innerHTML=`${esc(s.customer)} · ${esc(s.date)} · ₹${money(s.net)}<br><span class="small">Watak ${esc(s.watak)}</span>`;b.onclick=()=>loadSale(s);root.appendChild(b)})}
+function loadSale(s){['company','companyAddress','officePhone','mobilePhone','trademark','receiptLabel','customer','address','date','truck','challan','subgroup','nextWatak','terms'].forEach(k=>{if($(k))$(k).value=s[k]??''});$('defaultCommission').value=s.defaultCommission??6;$('freightPerPati').value=s.freightPerPati??0;$('labourPerPati').value=s.labourPerPati??5;$('defaultPostage').value=s.defaultPostage??10;$('otherLabel').value=s.otherLabel||'';$('otherExpense').value=s.otherExpense||0;$('items').innerHTML='';itemCounter=0;(s.items||[]).forEach(x=>addItem(x));if(!$('items').children.length)addItem();renderTotals();window.scrollTo({top:0,behavior:'smooth'})}
 function numberWords(value){let n=Math.round(Math.abs(value));if(n===0)return'ZERO';const a=['','ONE','TWO','THREE','FOUR','FIVE','SIX','SEVEN','EIGHT','NINE','TEN','ELEVEN','TWELVE','THIRTEEN','FOURTEEN','FIFTEEN','SIXTEEN','SEVENTEEN','EIGHTEEN','NINETEEN'],b=['','','TWENTY','THIRTY','FORTY','FIFTY','SIXTY','SEVENTY','EIGHTY','NINETY'];function under(x){if(x<20)return a[x];if(x<100)return b[Math.floor(x/10)]+(x%10?' '+a[x%10]:'');return a[Math.floor(x/100)]+' HUNDRED'+(x%100?' '+under(x%100):'')}let out='';for(const [v,name] of [[10000000,'CRORE'],[100000,'LAKH'],[1000,'THOUSAND'],[1,'']])if(n>=v){const q=Math.floor(n/v);out+=(out?' ':'')+under(q)+(name?' '+name:'');n%=v}return (value<0?'MINUS ':'')+out.trim()}
 function dateFmt(s){if(!s)return'';const [y,m,d]=s.split('-');return `${d}/${m}/${y}`}
-function preparePrint(){const s=getSale();if(!s.customer){alert('Please enter customer name first.');return}const expenseList=[['COMMISSION',s.comm],['LABOUR',s.labour],['POSTAGE',s.postage],...(s.other?[[s.otherLabel||'OTHER EXPENSE',s.other]]:[])];const rowCount=Math.max(s.items.length,expenseList.length,3);const rows=Array.from({length:rowCount},(_,i)=>{const x=s.items[i],e=expenseList[i];return `<tr><td>${x?i+1:''}</td><td>${x?esc(x.item):''}</td><td>${x?esc(x.variety):''}</td><td>${x?esc(x.quality):''}</td><td class="num">${x?x.pati:''}</td><td class="num">${x?x.dabba:''}</td><td class="num">${x?money(x.rate):''}</td><td class="num">${x?money(x.gross):''}</td><td>${e?esc(e[0]):''}</td><td class="num">${e?money(e[1]):''}</td></tr>`}).join('');$('receipt').innerHTML=`<div class="r-head"><span class="r-mark">Trade mark :${esc(s.trademark)}</span><span class="r-original">${esc(s.receiptLabel||'Original')}</span><div class="r-company">${esc(s.company)}</div><div class="r-address">${esc(s.companyAddress)}</div><div class="r-phone">PHONE OFF. ${esc(s.officePhone)} &nbsp;&nbsp; MOB. ${esc(s.mobilePhone)} &nbsp;&nbsp; RESI.</div></div><div class="r-title">SALE PROCEED</div><div class="r-info"><div class="info-line"><b>Name :</b><span>${esc(s.customer)}</span></div><div class="info-line right"><b>Watak No. :</b><span>${esc(s.watak)}</span></div><div class="info-line"><b>Address :</b><span>${esc(s.address)}</span></div><div class="info-line right"><b>Date :</b><span>${dateFmt(s.date)}</span></div><div class="info-line"><b>Sub.Grw. :</b><span>${esc(s.subgroup)}</span></div><div class="info-line right"><b>Truck/Wagon No. :</b><span>${esc(s.truck)}</span></div><div></div><div class="info-line right"><b>Challan No. :</b><span>${esc(s.challan)}</span></div><div></div><div class="info-line right"><b>Total Qty :</b><span>${s.totalQty}</span></div></div><table class="r-table"><colgroup><col style="width:4%"><col style="width:10%"><col style="width:15%"><col style="width:9%"><col style="width:7%"><col style="width:7%"><col style="width:10%"><col style="width:12%"><col style="width:14%"><col style="width:12%"></colgroup><thead><tr><th>Sl.</th><th>Item</th><th>Veriety</th><th>Quality</th><th class="num">Pati</th><th class="num">Dabba</th><th class="num">Rate</th><th class="num">Gross</th><th class="expense-head">Expenses</th><th class="num">Amount</th></tr></thead><tbody>${rows}</tbody><tfoot><tr><td colspan="4">Total</td><td class="num">${s.pati}</td><td class="num">${s.dabba}</td><td></td><td class="num">${money(s.gross)}</td><td></td><td></td></tr></tfoot></table><div class="r-summary"><div><div class="r-totalrow"><b>Total Quantity :</b><b>${s.totalQty}</b></div></div><div class="r-totalrows"><div class="r-totalrow" style="border-top:1px solid #888;padding-top:4px"><b>Total Expenses...</b><b>-${money(s.expenses)}</b></div><div class="r-totalrow r-net"><span>NET AMOUNT...</span><span>${money(s.net)}</span></div></div></div><div class="r-words">Rs. ${numberWords(s.net)} ONLY</div><div class="r-terms"><b>Remarks&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;:-</b><br><b>Terms & Conditions :-</b><br>${(s.terms||'').split(/\r?\n/).filter(Boolean).map((t,i)=>(i+1)+'. '+esc(t)).join('<br>')}</div><div class="r-footer"><span></span><b>For ${esc(s.company)}</b></div><div class="r-software">Software By :- Mystic Creations / Phone & WhatsApp: +91 9906869465 / Email: mysto05@proton.me</div>`;window.print()}
-
-function preparePrint() {
-  const s = getSale();
-
-  if (!s.customer) {
-    alert('Please enter customer name first.');
-    return;
-  }
-
-  // Print only rows containing actual item information.
-  const items = s.items.filter(x =>
-    x.item || x.variety || x.quality ||
-    x.pati || x.rate || x.dabba
-  );
-
-  const rows = items.map((x, i) => `
-    <tr>
-      <td>${i + 1}</td>
-      <td>${esc(x.item)}</td>
-      <td>${esc(x.variety)}</td>
-      <td>${esc(x.quality)}</td>
-      <td class="num">${x.pati || ''}</td>
-      <td class="num">${x.dabba || ''}</td>
-      <td class="num">${money(x.rate)}</td>
-      <td class="num">${money(x.gross)}</td>
-    </tr>
-  `).join('');
-
-  const expenses = [
-    ['COMMISSION', s.comm],
-    ['LABOUR', s.labour],
-    ['POSTAGE', s.postage]
-  ];
-
-  if (s.other > 0) {
-    expenses.push([s.otherLabel || 'OTHER EXPENSE', s.other]);
-  }
-
-  const expenseRows = expenses.map(([label, amount]) => `
-    <div class="r-totalrow">
-      <span>${esc(label)}</span>
-      <span>${money(amount)}</span>
-    </div>
-  `).join('');
-
-  $('receipt').innerHTML = `
-    <div class="r-head">
-      <span class="r-mark">Trade mark :${esc(s.trademark)}</span>
-      <span class="r-original">${esc(s.receiptLabel || 'Original')}</span>
-      <div class="r-company">${esc(s.company)}</div>
-      <div class="r-address">${esc(s.companyAddress)}</div>
-      <div class="r-phone">
-        PHONE OFF. ${esc(s.officePhone)}
-        &nbsp;&nbsp; MOB. ${esc(s.mobilePhone)}
-      </div>
-    </div>
-
-    <div class="r-title">SALE PROCEED</div>
-
-    <div class="r-info">
-      <div class="info-line"><b>Name :</b><span>${esc(s.customer)}</span></div>
-      <div class="info-line right"><b>Watak No. :</b><span>${esc(s.watak)}</span></div>
-      <div class="info-line"><b>Address :</b><span>${esc(s.address)}</span></div>
-      <div class="info-line right"><b>Date :</b><span>${dateFmt(s.date)}</span></div>
-      <div class="info-line"><b>Sub.Grw. :</b><span>${esc(s.subgroup)}</span></div>
-      <div class="info-line right"><b>Truck/Wagon No. :</b><span>${esc(s.truck)}</span></div>
-      <div></div>
-      <div class="info-line right"><b>Challan No. :</b><span>${esc(s.challan)}</span></div>
-      <div></div>
-      <div class="info-line right"><b>Total Qty :</b><span>${s.totalQty}</span></div>
-    </div>
-
-    <table class="r-table">
-      <colgroup>
-        <col style="width:5%">
-        <col style="width:15%">
-        <col style="width:22%">
-        <col style="width:13%">
-        <col style="width:10%">
-        <col style="width:10%">
-        <col style="width:12%">
-        <col style="width:13%">
-      </colgroup>
-      <thead>
-        <tr>
-          <th>Sl.</th>
-          <th>Item</th>
-          <th>Variety</th>
-          <th>Quality</th>
-          <th class="num">Pati</th>
-          <th class="num">Dabba</th>
-          <th class="num">Rate</th>
-          <th class="num">Gross</th>
-        </tr>
-      </thead>
-      <tbody>${rows}</tbody>
-      <tfoot>
-        <tr>
-          <td colspan="4">Total</td>
-          <td class="num">${s.pati}</td>
-          <td class="num">${s.dabba}</td>
-          <td></td>
-          <td class="num">${money(s.gross)}</td>
-        </tr>
-      </tfoot>
-    </table>
-
-    <div class="r-summary">
-      <div>
-        <div class="r-totalrow">
-          <b>Total Pati :</b><b>${s.pati}</b>
-        </div>
-        <div class="r-totalrow">
-          <b>Total Dabba :</b><b>${s.dabba}</b>
-        </div>
-        <div class="r-totalrow">
-          <b>Total Gross :</b><b>${money(s.gross)}</b>
-        </div>
-      </div>
-
-      <div class="r-totalrows">
-        <b>Expenses</b>
-        ${expenseRows}
-        <div class="r-totalrow" style="border-top:1px solid #888;padding-top:4px">
-          <b>Total Expenses</b>
-          <b>-${money(s.expenses)}</b>
-        </div>
-        <div class="r-totalrow r-net">
-          <span>NET AMOUNT</span>
-          <span>${money(s.net)}</span>
-        </div>
-      </div>
-    </div>
-
-    <div class="r-words">
-      Rs. ${numberWords(s.net)} ONLY
-    </div>
-
-    <div class="r-terms">
-      <b>Remarks :-</b><br>
-      <b>Terms & Conditions :-</b><br>
-      ${(s.terms || '').split(/\r?\n/).filter(Boolean)
-        .map((t, i) => (i + 1) + '. ' + esc(t)).join('<br>')}
-    </div>
-
-    <div class="r-footer">
-      <span></span><b>For ${esc(s.company)}</b>
-    </div>
-
-    <div class="r-software">
-      Software By :- Mystic Creations /
-      Phone & WhatsApp: +91 9906869465 /
-      Email: mysto05@proton.me
-    </div>
-  `;
-
-  window.print();
-}
-if ('serviceWorker' in navigator && location.protocol !== 'file:') { window.addEventListener('load', () => navigator.serviceWorker.register('./service-worker.js').catch(err => console.warn('Offline support unavailable:', err))); }
-</script></body></html>
+function preparePrint(){const s=getSale();if(!s.customer){alert('Please enter customer name first.');return}const expenseList=[['COMMISSION ('+s.defaultCommission+'%)',s.commission],['FREIGHT (₹'+money(s.freightPerPati)+'/Pati)',s.freight],['LABOUR (₹'+money(s.labourPerPati)+'/Pati)',s.labour],['POSTAGE',s.postage],...(s.other?[[s.otherLabel||'OTHER EXPENSE',s.other]]:[])];const rows=s.items.map((x,i)=>`<tr><td>${i+1}</td><td>${esc(x.item)}</td><td>${esc(x.lot)}</td><td>${esc(x.variety)}</td><td>${esc(x.quality)}</td><td class="num">${x.pati}</td><td class="num">${x.dabba}</td><td class="num">${money(x.rate)}</td><td class="num">${money(x.gross)}</td></tr>`).join('');const terms=(s.terms||'').split(/\r?\n/).filter(Boolean).map((t,i)=>(i+1)+'. '+esc(t)).join('<br>');$('receipt').innerHTML=`<div class="r-head"><span class="r-mark">Trade mark: ${esc(s.trademark)}</span><span class="r-original">${esc(s.receiptLabel||'Original')}</span><div class="r-company">${esc(s.company)}</div><div class="r-address">${esc(s.companyAddress)}</div><div class="r-phone">PHONE OFF. ${esc(s.officePhone)} &nbsp;&nbsp; MOB. ${esc(s.mobilePhone)}</div></div><div class="r-title">SALE PROCEED</div><div class="r-info"><div class="info-line"><b>Name:</b><span>${esc(s.customer)}</span></div><div class="info-line right"><b>Watak No.:</b><span>${esc(s.watak)}</span></div><div class="info-line"><b>Address:</b><span>${esc(s.address)}</span></div><div class="info-line right"><b>Date:</b><span>${dateFmt(s.date)}</span></div><div class="info-line"><b>Sub.Grw.:</b><span>${esc(s.subgroup)}</span></div><div class="info-line right"><b>Truck/Wagon No.:</b><span>${esc(s.truck)}</span></div><div></div><div class="info-line right"><b>Challan No.:</b><span>${esc(s.challan)}</span></div><div></div><div class="info-line right"><b>Total Qty:</b><span>${s.totalQty}</span></div></div><table class="r-table"><colgroup><col style="width:4%"><col style="width:9%"><col style="width:9%"><col style="width:13%"><col style="width:10%"><col style="width:8%"><col style="width:8%"><col style="width:12%"><col style="width:13%"></colgroup><thead><tr><th>Sl.</th><th>Item</th><th>Lot</th><th>Variety</th><th>Quality</th><th class="num">Pati</th><th class="num">Dabba</th><th class="num">Rate</th><th class="num">Gross</th></tr></thead><tbody>${rows}</tbody><tfoot><tr><td colspan="5">Total</td><td class="num">${s.pati}</td><td class="num">${s.dabba}</td><td></td><td class="num">${money(s.gross)}</td></tr></tfoot></table><div class="r-summary"><div><div class="r-totalrow"><b>Total Pati:</b><b>${s.pati}</b></div><div class="r-totalrow"><b>Total Dabba:</b><b>${s.dabba}</b></div><div class="r-totalrow"><b>Total Quantity:</b><b>${s.totalQty}</b></div><div class="r-totalrow"><b>Total Gross:</b><b>₹${money(s.gross)}</b></div></div><div class="r-totalrows"><div class="r-expense-title">EXPENSES</div>${expenseList.map(e=>`<div class="r-totalrow"><span>${esc(e[0])}</span><span>₹${money(e[1])}</span></div>`).join('')}<div class="r-totalrow"><b>Total Expenses</b><b>-₹${money(s.expenses)}</b></div><div class="r-totalrow r-net"><span>NET AMOUNT</span><span>₹${money(s.net)}</span></div></div></div><div class="r-words">Rs. ${numberWords(s.net)} ONLY</div><div class="r-terms"><b>Remarks:</b><br><br><b>Terms &amp; Conditions:</b><br>${terms}</div><div class="r-footer"><span></span><b>For ${esc(s.company)}</b></div><div class="r-software">Software By: Mystic Creations / Phone &amp; WhatsApp: +91 9906869465 / Email: mysto05@proton.me</div>`;window.print()}
+loadSettings();addItem({item:'APPLE',lot:'',variety:'',quality:'',pati:'',dabba:0,rate:''});renderSaved();
+// Remove the old offline worker/cache so an earlier broken version does not keep reappearing.
+if('serviceWorker' in navigator){navigator.serviceWorker.getRegistrations().then(rs=>rs.forEach(r=>r.unregister())).catch(()=>{});}
+if('caches' in window){caches.keys().then(keys=>keys.forEach(k=>caches.delete(k))).catch(()=>{});}
+</script>
+</body>
+</html>
