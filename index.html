@@ -39,6 +39,163 @@ function loadSale(s){['company','companyAddress','officePhone','mobilePhone','tr
 function numberWords(value){let n=Math.round(Math.abs(value));if(n===0)return'ZERO';const a=['','ONE','TWO','THREE','FOUR','FIVE','SIX','SEVEN','EIGHT','NINE','TEN','ELEVEN','TWELVE','THIRTEEN','FOURTEEN','FIFTEEN','SIXTEEN','SEVENTEEN','EIGHTEEN','NINETEEN'],b=['','','TWENTY','THIRTY','FORTY','FIFTY','SIXTY','SEVENTY','EIGHTY','NINETY'];function under(x){if(x<20)return a[x];if(x<100)return b[Math.floor(x/10)]+(x%10?' '+a[x%10]:'');return a[Math.floor(x/100)]+' HUNDRED'+(x%100?' '+under(x%100):'')}let out='';for(const [v,name] of [[10000000,'CRORE'],[100000,'LAKH'],[1000,'THOUSAND'],[1,'']])if(n>=v){const q=Math.floor(n/v);out+=(out?' ':'')+under(q)+(name?' '+name:'');n%=v}return (value<0?'MINUS ':'')+out.trim()}
 function dateFmt(s){if(!s)return'';const [y,m,d]=s.split('-');return `${d}/${m}/${y}`}
 function preparePrint(){const s=getSale();if(!s.customer){alert('Please enter customer name first.');return}const expenseList=[['COMMISSION',s.comm],['LABOUR',s.labour],['POSTAGE',s.postage],...(s.other?[[s.otherLabel||'OTHER EXPENSE',s.other]]:[])];const rowCount=Math.max(s.items.length,expenseList.length,3);const rows=Array.from({length:rowCount},(_,i)=>{const x=s.items[i],e=expenseList[i];return `<tr><td>${x?i+1:''}</td><td>${x?esc(x.item):''}</td><td>${x?esc(x.variety):''}</td><td>${x?esc(x.quality):''}</td><td class="num">${x?x.pati:''}</td><td class="num">${x?x.dabba:''}</td><td class="num">${x?money(x.rate):''}</td><td class="num">${x?money(x.gross):''}</td><td>${e?esc(e[0]):''}</td><td class="num">${e?money(e[1]):''}</td></tr>`}).join('');$('receipt').innerHTML=`<div class="r-head"><span class="r-mark">Trade mark :${esc(s.trademark)}</span><span class="r-original">${esc(s.receiptLabel||'Original')}</span><div class="r-company">${esc(s.company)}</div><div class="r-address">${esc(s.companyAddress)}</div><div class="r-phone">PHONE OFF. ${esc(s.officePhone)} &nbsp;&nbsp; MOB. ${esc(s.mobilePhone)} &nbsp;&nbsp; RESI.</div></div><div class="r-title">SALE PROCEED</div><div class="r-info"><div class="info-line"><b>Name :</b><span>${esc(s.customer)}</span></div><div class="info-line right"><b>Watak No. :</b><span>${esc(s.watak)}</span></div><div class="info-line"><b>Address :</b><span>${esc(s.address)}</span></div><div class="info-line right"><b>Date :</b><span>${dateFmt(s.date)}</span></div><div class="info-line"><b>Sub.Grw. :</b><span>${esc(s.subgroup)}</span></div><div class="info-line right"><b>Truck/Wagon No. :</b><span>${esc(s.truck)}</span></div><div></div><div class="info-line right"><b>Challan No. :</b><span>${esc(s.challan)}</span></div><div></div><div class="info-line right"><b>Total Qty :</b><span>${s.totalQty}</span></div></div><table class="r-table"><colgroup><col style="width:4%"><col style="width:10%"><col style="width:15%"><col style="width:9%"><col style="width:7%"><col style="width:7%"><col style="width:10%"><col style="width:12%"><col style="width:14%"><col style="width:12%"></colgroup><thead><tr><th>Sl.</th><th>Item</th><th>Veriety</th><th>Quality</th><th class="num">Pati</th><th class="num">Dabba</th><th class="num">Rate</th><th class="num">Gross</th><th class="expense-head">Expenses</th><th class="num">Amount</th></tr></thead><tbody>${rows}</tbody><tfoot><tr><td colspan="4">Total</td><td class="num">${s.pati}</td><td class="num">${s.dabba}</td><td></td><td class="num">${money(s.gross)}</td><td></td><td></td></tr></tfoot></table><div class="r-summary"><div><div class="r-totalrow"><b>Total Quantity :</b><b>${s.totalQty}</b></div></div><div class="r-totalrows"><div class="r-totalrow" style="border-top:1px solid #888;padding-top:4px"><b>Total Expenses...</b><b>-${money(s.expenses)}</b></div><div class="r-totalrow r-net"><span>NET AMOUNT...</span><span>${money(s.net)}</span></div></div></div><div class="r-words">Rs. ${numberWords(s.net)} ONLY</div><div class="r-terms"><b>Remarks&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;:-</b><br><b>Terms & Conditions :-</b><br>${(s.terms||'').split(/\r?\n/).filter(Boolean).map((t,i)=>(i+1)+'. '+esc(t)).join('<br>')}</div><div class="r-footer"><span></span><b>For ${esc(s.company)}</b></div><div class="r-software">Software By :- Mystic Creations / Phone & WhatsApp: +91 9906869465 / Email: mysto05@proton.me</div>`;window.print()}
-loadSettings();addItem({variety:'',quality:'',pati:'',dabba:0,rate:''});renderSaved();
+
+function preparePrint() {
+  const s = getSale();
+
+  if (!s.customer) {
+    alert('Please enter customer name first.');
+    return;
+  }
+
+  // Print only rows containing actual item information.
+  const items = s.items.filter(x =>
+    x.item || x.variety || x.quality ||
+    x.pati || x.rate || x.dabba
+  );
+
+  const rows = items.map((x, i) => `
+    <tr>
+      <td>${i + 1}</td>
+      <td>${esc(x.item)}</td>
+      <td>${esc(x.variety)}</td>
+      <td>${esc(x.quality)}</td>
+      <td class="num">${x.pati || ''}</td>
+      <td class="num">${x.dabba || ''}</td>
+      <td class="num">${money(x.rate)}</td>
+      <td class="num">${money(x.gross)}</td>
+    </tr>
+  `).join('');
+
+  const expenses = [
+    ['COMMISSION', s.comm],
+    ['LABOUR', s.labour],
+    ['POSTAGE', s.postage]
+  ];
+
+  if (s.other > 0) {
+    expenses.push([s.otherLabel || 'OTHER EXPENSE', s.other]);
+  }
+
+  const expenseRows = expenses.map(([label, amount]) => `
+    <div class="r-totalrow">
+      <span>${esc(label)}</span>
+      <span>${money(amount)}</span>
+    </div>
+  `).join('');
+
+  $('receipt').innerHTML = `
+    <div class="r-head">
+      <span class="r-mark">Trade mark :${esc(s.trademark)}</span>
+      <span class="r-original">${esc(s.receiptLabel || 'Original')}</span>
+      <div class="r-company">${esc(s.company)}</div>
+      <div class="r-address">${esc(s.companyAddress)}</div>
+      <div class="r-phone">
+        PHONE OFF. ${esc(s.officePhone)}
+        &nbsp;&nbsp; MOB. ${esc(s.mobilePhone)}
+      </div>
+    </div>
+
+    <div class="r-title">SALE PROCEED</div>
+
+    <div class="r-info">
+      <div class="info-line"><b>Name :</b><span>${esc(s.customer)}</span></div>
+      <div class="info-line right"><b>Watak No. :</b><span>${esc(s.watak)}</span></div>
+      <div class="info-line"><b>Address :</b><span>${esc(s.address)}</span></div>
+      <div class="info-line right"><b>Date :</b><span>${dateFmt(s.date)}</span></div>
+      <div class="info-line"><b>Sub.Grw. :</b><span>${esc(s.subgroup)}</span></div>
+      <div class="info-line right"><b>Truck/Wagon No. :</b><span>${esc(s.truck)}</span></div>
+      <div></div>
+      <div class="info-line right"><b>Challan No. :</b><span>${esc(s.challan)}</span></div>
+      <div></div>
+      <div class="info-line right"><b>Total Qty :</b><span>${s.totalQty}</span></div>
+    </div>
+
+    <table class="r-table">
+      <colgroup>
+        <col style="width:5%">
+        <col style="width:15%">
+        <col style="width:22%">
+        <col style="width:13%">
+        <col style="width:10%">
+        <col style="width:10%">
+        <col style="width:12%">
+        <col style="width:13%">
+      </colgroup>
+      <thead>
+        <tr>
+          <th>Sl.</th>
+          <th>Item</th>
+          <th>Variety</th>
+          <th>Quality</th>
+          <th class="num">Pati</th>
+          <th class="num">Dabba</th>
+          <th class="num">Rate</th>
+          <th class="num">Gross</th>
+        </tr>
+      </thead>
+      <tbody>${rows}</tbody>
+      <tfoot>
+        <tr>
+          <td colspan="4">Total</td>
+          <td class="num">${s.pati}</td>
+          <td class="num">${s.dabba}</td>
+          <td></td>
+          <td class="num">${money(s.gross)}</td>
+        </tr>
+      </tfoot>
+    </table>
+
+    <div class="r-summary">
+      <div>
+        <div class="r-totalrow">
+          <b>Total Pati :</b><b>${s.pati}</b>
+        </div>
+        <div class="r-totalrow">
+          <b>Total Dabba :</b><b>${s.dabba}</b>
+        </div>
+        <div class="r-totalrow">
+          <b>Total Gross :</b><b>${money(s.gross)}</b>
+        </div>
+      </div>
+
+      <div class="r-totalrows">
+        <b>Expenses</b>
+        ${expenseRows}
+        <div class="r-totalrow" style="border-top:1px solid #888;padding-top:4px">
+          <b>Total Expenses</b>
+          <b>-${money(s.expenses)}</b>
+        </div>
+        <div class="r-totalrow r-net">
+          <span>NET AMOUNT</span>
+          <span>${money(s.net)}</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="r-words">
+      Rs. ${numberWords(s.net)} ONLY
+    </div>
+
+    <div class="r-terms">
+      <b>Remarks :-</b><br>
+      <b>Terms & Conditions :-</b><br>
+      ${(s.terms || '').split(/\r?\n/).filter(Boolean)
+        .map((t, i) => (i + 1) + '. ' + esc(t)).join('<br>')}
+    </div>
+
+    <div class="r-footer">
+      <span></span><b>For ${esc(s.company)}</b>
+    </div>
+
+    <div class="r-software">
+      Software By :- Mystic Creations /
+      Phone & WhatsApp: +91 9906869465 /
+      Email: mysto05@proton.me
+    </div>
+  `;
+
+  window.print();
+}
 if ('serviceWorker' in navigator && location.protocol !== 'file:') { window.addEventListener('load', () => navigator.serviceWorker.register('./service-worker.js').catch(err => console.warn('Offline support unavailable:', err))); }
 </script></body></html>
