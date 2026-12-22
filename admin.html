@@ -53,10 +53,24 @@
     <div id="message" class="status" aria-live="polite"></div>
   </section>
 
-  <section>
-    <h3>Pending payments</h3>
-    <div id="payments"></div>
-  </section>
+  
+<section>
+  <h3>Pending payments</h3>
+  <div id="payments"></div>
+</section>
+
+<section class="panel">
+  <h3>Payment History</h3>
+  <p class="muted">
+    View submitted payments, approval status and generated licence keys.
+  </p>
+  <button id="historyBtn" onclick="loadPaymentHistory()">
+    Load Payment History
+  </button>
+  <div id="historyMessage" class="status" aria-live="polite"></div>
+  <div id="history"></div>
+</section>
+
 </main>
 
 <script>
@@ -182,6 +196,101 @@ async function loadPayments() {
     loadBtn.disabled = false;
   }
 }
+  
+async function loadPaymentHistory() {
+  const btn = document.getElementById('historyBtn');
+  const output = document.getElementById('history');
+  const status = document.getElementById('historyMessage');
+
+  btn.disabled = true;
+  status.className = 'status';
+  status.textContent = 'Loading payment history…';
+  output.replaceChildren();
+
+  try {
+    const result = await api('list-payment-history');
+    const rows = result.payments || [];
+
+    status.textContent =
+      `Showing ${rows.length} recent payment record(s).`;
+
+    if (rows.length === 0) {
+      output.appendChild(el('p', 'No payment records found.'));
+      return;
+    }
+
+    rows.forEach(payment => {
+      const card = el('article', null, 'payment');
+
+      card.appendChild(
+        el('h3', payment.customer_name || 'Customer')
+      );
+      card.appendChild(
+        el('p', 'Phone: ' + (payment.customer_phone || '—'))
+      );
+      card.appendChild(
+        el('p', 'Amount: ₹' + (payment.amount_inr ?? '—'))
+      );
+      card.appendChild(
+        el('p', 'Status: ' + (payment.status || 'Unknown'))
+      );
+      card.appendChild(
+        el('p', 'UPI reference: ' +
+          (payment.transaction_reference || '—'))
+      );
+      card.appendChild(
+        el('p', 'Payment ID: ' + payment.id, 'muted')
+      );
+
+      if (payment.created_at) {
+        card.appendChild(
+          el(
+            'p',
+            'Submitted: ' +
+              new Date(payment.created_at).toLocaleString()
+          )
+        );
+      }
+
+      if (payment.license_key) {
+        card.appendChild(el('p', 'Generated licence key:'));
+        card.appendChild(
+          el('p', payment.license_key, 'key')
+        );
+
+        const copyBtn = el('button', 'Copy licence key');
+
+        copyBtn.addEventListener('click', async () => {
+          try {
+            await navigator.clipboard.writeText(
+              payment.license_key
+            );
+            copyBtn.textContent = 'Copied!';
+          } catch {
+            alert(
+              'Copy failed. Select and copy the key manually.'
+            );
+          }
+        });
+
+        card.appendChild(copyBtn);
+      } else {
+        card.appendChild(
+          el('p', 'No licence key recorded.', 'muted')
+        );
+      }
+
+      output.appendChild(card);
+    });
+  } catch (error) {
+    status.className = 'status error';
+    status.textContent =
+      error.message || 'Could not load payment history.';
+  } finally {
+    btn.disabled = false;
+  }
+}
+
 </script>
 </body>
 </html>
