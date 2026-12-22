@@ -1,0 +1,187 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Mystic Creations | Payment Admin</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0; padding: 20px;
+      font-family: Arial, sans-serif;
+      background: #f3f5f9; color: #172033;
+    }
+    main { max-width: 850px; margin: auto; }
+    h1 { font-size: 25px; }
+    .panel, .payment {
+      background: white; padding: 18px; margin: 14px 0;
+      border-radius: 12px; border: 1px solid #e1e5ed;
+    }
+    input, button {
+      width: 100%; padding: 13px; margin-top: 10px;
+      border-radius: 8px; font-size: 15px;
+    }
+    input { border: 1px solid #ccd2df; }
+    button {
+      border: 0; background: #155eef; color: white;
+      font-weight: bold; cursor: pointer;
+    }
+    button:disabled { opacity: .55; cursor: wait; }
+    .approve { background: #16803c; }
+    .muted { color: #667085; font-size: 13px; overflow-wrap: anywhere; }
+    .status { white-space: pre-wrap; margin-top: 12px; }
+    .success { color: #137333; }
+    .error { color: #b42318; }
+    .reference { overflow-wrap: anywhere; font-weight: bold; }
+    .key { background: #eaf7ed; padding: 12px; overflow-wrap: anywhere; }
+  </style>
+</head>
+<body>
+<main>
+  <h1>Mystic Creations</h1>
+  <p>Sale Proceed — Payment Approval Dashboard</p>
+
+  <section class="panel">
+    <h3>Administrator login</h3>
+    <p class="muted">
+      Enter your server-configured ADMIN_SECRET. It is not saved by this page.
+    </p>
+    <input id="secret" type="password" placeholder="Admin secret"
+      autocomplete="off">
+    <button id="loadBtn" onclick="loadPayments()">Load pending payments</button>
+    <div id="message" class="status" aria-live="polite"></div>
+  </section>
+
+  <section>
+    <h3>Pending payments</h3>
+    <div id="payments"></div>
+  </section>
+</main>
+
+<script>
+"use strict";
+
+const API =
+  "https://htduckjlhryknthvdnye.supabase.co/functions/v1/hyper-processor";
+
+const message = document.getElementById("message");
+const payments = document.getElementById("payments");
+const loadBtn = document.getElementById("loadBtn");
+
+function el(tag, text, className) {
+  const node = document.createElement(tag);
+  node.textContent = text ?? "";
+  if (className) node.className = className;
+  return node;
+}
+
+async function api(action, data = {}) {
+  const secret = document.getElementById("secret").value.trim();
+  if (!secret) throw new Error("Enter your admin secret first.");
+
+  const response = await fetch(API, {
+    method: "POST",
+    headers: {
+      "Content-Type": "application/json",
+      "x-admin-secret": secret
+    },
+    body: JSON.stringify({ action, ...data })
+  });
+
+  const result = await response.json().catch(() => ({}));
+
+  if (!response.ok || result.error) {
+    throw new Error(result.error || "Request failed.");
+  }
+
+  return result;
+}
+
+async function loadPayments() {
+  loadBtn.disabled = true;
+  message.className = "status";
+  message.textContent = "Loading payments…";
+  payments.replaceChildren();
+
+  try {
+    const result = await api("list-pending-payments");
+    const rows = result.payments || [];
+
+    message.textContent = `Pending payments: ${rows.length}`;
+
+    if (!rows.length) {
+      payments.appendChild(el("p", "No pending payments."));
+      return;
+    }
+
+    rows.forEach(payment => {
+      const card = el("article", null, "payment");
+      card.appendChild(el("h3", payment.customer_name || "Customer"));
+      card.appendChild(el("p", "Phone: " + (payment.customer_phone || "—")));
+      card.appendChild(el("p", "Amount: ₹" + (payment.amount_inr ?? 4999)));
+      card.appendChild(el("p", "UPI transaction reference:"));
+      card.appendChild(el("p", payment.transaction_reference || "—", "reference"));
+      card.appendChild(el("p", "Payment ID: " + payment.id, "muted"));
+
+      const btn = el("button", "Verify & Approve", "approve");
+      btn.type = "button";
+
+      btn.addEventListener("click", async () => {
+        const confirmed = confirm(
+          "Have you checked your bank account and confirmed receipt of ₹4,999 for this transaction?\n\nApprove this payment and generate a one-year licence?"
+        );
+        if (!confirmed) return;
+
+        btn.disabled = true;
+        btn.textContent = "Approving…";
+
+        try {
+          const approved = await api("approve-payment", {
+            paymentId: payment.id
+          });
+
+          const keyBox = el("div", null, "key");
+          keyBox.appendChild(el("strong", "Licence key generated"));
+          keyBox.appendChild(el("p", approved.licenseKey || "Key not returned"));
+
+          const copyBtn = el("button", "Copy licence key");
+          copyBtn.addEventListener("click", async () => {
+            try {
+              await navigator.clipboard.writeText(approved.licenseKey);
+              copyBtn.textContent = "Copied!";
+            } catch {
+              alert("Please select and copy the licence key manually.");
+            }
+          });
+          keyBox.appendChild(copyBtn);
+
+          card.replaceChildren(
+            el("h3", "Payment approved", "success"),
+            keyBox,
+            el("p", approved.message || "Approval successful.")
+          );
+
+          message.className = "status success";
+          message.textContent = "Payment approved successfully.";
+        } catch (err) {
+          message.className = "status error";
+          message.textContent = err.message;
+          btn.disabled = false;
+          btn.textContent = "Retry approval";
+        }
+      });
+
+      card.appendChild(btn);
+      payments.appendChild(card);
+    });
+  } catch (err) {
+    message.className = "status error";
+    message.textContent = err.message;
+  } finally {
+    loadBtn.disabled = false;
+  }
+}
+</script>
+</body>
+</html>
