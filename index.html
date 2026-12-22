@@ -180,6 +180,381 @@
   }
 }
 
+/* Mystic Creations — new Sale Proceed invoice schema */
+#receipt.invoice-page {
+  --inv-primary: #1b4d3e;
+  --inv-light: #e8f1ee;
+  --inv-accent: #b45309;
+  --inv-border: #1b4d3e;
+  --inv-soft: #9fb3ac;
+  --inv-text: #111827;
+
+  width: 100%;
+  height: 279mm;
+  padding: 0;
+  margin: 0;
+  background: #fff;
+  color: var(--inv-text);
+  font: 9px Arial, Helvetica, sans-serif;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+#receipt.invoice-page * {
+  box-sizing: border-box;
+}
+
+#receipt .invoice-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 5px;
+  border-bottom: 2px solid var(--inv-primary);
+  padding: 3px 0 7px;
+  flex-shrink: 0;
+}
+
+#receipt .inv-trademark,
+#receipt .inv-header-right {
+  width: 22%;
+  color: var(--inv-primary);
+  font-weight: 800;
+  overflow-wrap: anywhere;
+}
+
+#receipt .inv-header-right {
+  text-align: right;
+}
+
+#receipt .inv-agency {
+  width: 56%;
+  text-align: center;
+}
+
+#receipt .inv-agency h1 {
+  font-size: 16px;
+  line-height: 1.2;
+  font-weight: 900;
+  color: var(--inv-primary);
+  margin: 0 0 3px;
+  overflow-wrap: anywhere;
+}
+
+#receipt .inv-agency p {
+  font-size: 9px;
+  font-weight: 700;
+  margin: 2px 0;
+}
+
+#receipt .inv-title {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 5px;
+  padding: 6px 8px;
+  background: var(--inv-primary);
+  color: white;
+  flex-shrink: 0;
+}
+
+#receipt .inv-title .inv-title-spacer,
+#receipt .inv-title .inv-copy {
+  width: 22%;
+}
+
+#receipt .inv-title h2 {
+  width: 56%;
+  text-align: center;
+  font-size: 13px;
+  letter-spacing: 1px;
+  margin: 0;
+}
+
+#receipt .inv-title .inv-copy {
+  text-align: right;
+  color: #fde68a;
+  font-weight: 800;
+}
+
+#receipt .inv-meta {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 7px 8px;
+  border: 1px solid var(--inv-primary);
+  border-top: 0;
+  background: #f8fbfa;
+  flex-shrink: 0;
+}
+
+#receipt .inv-meta-col {
+  width: 50%;
+  min-width: 0;
+}
+
+#receipt .inv-meta-row {
+  display: flex;
+  gap: 3px;
+  margin: 0 0 5px;
+  min-width: 0;
+}
+
+#receipt .inv-meta-row:last-child {
+  margin-bottom: 0;
+}
+
+#receipt .inv-label {
+  width: 88px;
+  flex-shrink: 0;
+  color: var(--inv-primary);
+  font-weight: 800;
+}
+
+#receipt .inv-value {
+  min-width: 0;
+  flex: 1;
+  font-weight: 700;
+  border-bottom: 1px dotted var(--inv-soft);
+  overflow-wrap: anywhere;
+}
+
+#receipt .inv-table-wrap {
+  flex: 1 1 0;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  margin-top: 6px;
+  border: 1px solid var(--inv-primary);
+  border-bottom: 0;
+}
+
+#receipt .inv-table {
+  width: 100%;
+  height: 100%;
+  flex: 1 1 auto;
+  table-layout: fixed;
+  border-collapse: collapse;
+  font-size: 8px;
+}
+
+#receipt .inv-table th,
+#receipt .inv-table td {
+  padding: 4px 3px;
+  border-left: 1px solid var(--inv-soft);
+  border-right: 1px solid var(--inv-soft);
+  overflow-wrap: anywhere;
+  vertical-align: middle;
+}
+
+#receipt .inv-table thead th {
+  background: var(--inv-light);
+  color: var(--inv-primary);
+  font-size: 7.5px;
+  font-weight: 900;
+  text-align: center;
+  border-bottom: 1.5px solid var(--inv-primary);
+}
+
+#receipt .inv-table tbody td {
+  height: 24px;
+  border-bottom: 1px solid #e5ebe8;
+}
+
+#receipt .inv-table tbody tr:nth-child(even) {
+  background: #fafcfb;
+}
+
+#receipt .inv-table .inv-sl {
+  text-align: center;
+  font-weight: 700;
+}
+
+#receipt .inv-table .inv-num {
+  text-align: right;
+  white-space: nowrap;
+}
+
+#receipt .inv-table .inv-exp-label {
+  color: var(--inv-primary);
+  background: #f4f8f6;
+  border-left: 1.5px solid var(--inv-primary);
+  font-weight: 800;
+}
+
+#receipt .inv-table .inv-exp-amount {
+  background: #f4f8f6;
+  text-align: right;
+  white-space: nowrap;
+  font-weight: 700;
+}
+
+#receipt .inv-table .inv-spacer td {
+  height: 100%;
+  border-bottom: 0;
+}
+
+#receipt .inv-bottom {
+  flex-shrink: 0;
+  margin-top: auto;
+}
+
+#receipt .inv-totals {
+  width: 100%;
+  border-collapse: collapse;
+  border: 1.5px solid var(--inv-primary);
+}
+
+#receipt .inv-totals td {
+  width: 50%;
+  border: 1px solid var(--inv-soft);
+  padding: 6px 8px;
+  vertical-align: top;
+}
+
+#receipt .inv-qty {
+  background: #f8fbfa;
+  color: var(--inv-primary);
+  font-weight: 800;
+  line-height: 1.7;
+}
+
+#receipt .inv-summary-row {
+  display: flex;
+  justify-content: space-between;
+  gap: 6px;
+  padding: 3px 0;
+  font-weight: 800;
+}
+
+#receipt .inv-summary-row span:last-child {
+  text-align: right;
+  white-space: nowrap;
+}
+
+#receipt .inv-expenses {
+  color: #991b1b;
+}
+
+#receipt .inv-net {
+  margin-top: 4px;
+  padding: 6px;
+  border-top: 2px solid var(--inv-primary);
+  background: var(--inv-light);
+  color: var(--inv-primary);
+  font-size: 11px;
+  font-weight: 900;
+}
+
+#receipt .inv-words {
+  padding: 6px 8px;
+  border: 1px solid var(--inv-primary);
+  border-top: 0;
+  background: var(--inv-light);
+  color: var(--inv-primary);
+  font-weight: 900;
+  overflow-wrap: anywhere;
+}
+
+#receipt .inv-remarks {
+  min-height: 28px;
+  padding: 6px 8px;
+  border: 1px solid var(--inv-primary);
+  border-top: 0;
+  overflow-wrap: anywhere;
+}
+
+#receipt .inv-remarks strong {
+  color: var(--inv-accent);
+}
+
+#receipt .inv-footer {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  min-height: 70px;
+  padding: 8px;
+  border: 1px solid var(--inv-primary);
+  border-top: 0;
+  background: #f8fbfa;
+}
+
+#receipt .inv-terms {
+  width: 65%;
+  font-size: 8px;
+  line-height: 1.5;
+}
+
+#receipt .inv-terms h3 {
+  color: var(--inv-primary);
+  font-size: 9px;
+  margin: 0 0 4px;
+}
+
+#receipt .inv-terms ol {
+  padding-left: 15px;
+  margin: 0;
+}
+
+#receipt .inv-sign {
+  width: 35%;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  text-align: right;
+  font-weight: 800;
+  color: var(--inv-primary);
+}
+
+#receipt .inv-sign-line {
+  align-self: flex-end;
+  border-top: 1px solid var(--inv-soft);
+  padding-top: 4px;
+  color: var(--inv-text);
+}
+
+#receipt .inv-credit {
+  flex-shrink: 0;
+  margin-top: 5px;
+  padding-top: 4px;
+  border-top: 1px solid var(--inv-soft);
+  text-align: center;
+  font-size: 7px;
+  font-weight: 700;
+  color: #4b5563;
+}
+
+@media print {
+  body {
+    background: white !important;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  #printSheet {
+    display: block !important;
+  }
+
+  #receipt.invoice-page {
+    width: 100%;
+    height: 279mm;
+    overflow: hidden;
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+
+  #receipt .inv-table-wrap {
+    min-height: 0;
+  }
+
+  #receipt .inv-bottom,
+  #receipt .inv-totals,
+  #receipt .inv-footer {
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+}
+
 </style>
 </head>
 <body>
@@ -257,6 +632,7 @@ function loadSale(s){['company','companyAddress','officePhone','mobilePhone','tr
 function numberWords(value){let n=Math.round(Math.abs(value));if(n===0)return'ZERO';const a=['','ONE','TWO','THREE','FOUR','FIVE','SIX','SEVEN','EIGHT','NINE','TEN','ELEVEN','TWELVE','THIRTEEN','FOURTEEN','FIFTEEN','SIXTEEN','SEVENTEEN','EIGHTEEN','NINETEEN'],b=['','','TWENTY','THIRTY','FORTY','FIFTY','SIXTY','SEVENTY','EIGHTY','NINETY'];function under(x){if(x<20)return a[x];if(x<100)return b[Math.floor(x/10)]+(x%10?' '+a[x%10]:'');return a[Math.floor(x/100)]+' HUNDRED'+(x%100?' '+under(x%100):'')}let out='';for(const [v,name] of [[10000000,'CRORE'],[100000,'LAKH'],[1000,'THOUSAND'],[1,'']])if(n>=v){const q=Math.floor(n/v);out+=(out?' ':'')+under(q)+(name?' '+name:'');n%=v}return (value<0?'MINUS ':'')+out.trim()}
 function dateFmt(s){if(!s)return'';const [y,m,d]=s.split('-');return `${d}/${m}/${y}`}
 
+        
 function preparePrint() {
   if (document.body.classList.contains('license-locked')) {
     lockForPayment();
@@ -280,159 +656,204 @@ function preparePrint() {
 
   const terms = (s.terms || '')
     .split(/\r?\n/)
-    .filter(Boolean)
-    .map((t, i) => (i + 1) + '. ' + esc(t))
-    .join('<br>');
+    .filter(Boolean);
 
-  // Keep enough rows to extend the table down the A4 page.
-  const rowCount = Math.max(32, s.items.length, expenseList.length);
+  const rowCount = Math.max(s.items.length, expenseList.length, 3);
 
-  const rows = Array.from({ length: rowCount }, (_, i) => {
-    const x = s.items[i];
+  const tableRows = Array.from({ length: rowCount }, (_, i) => {
+    const item = s.items[i];
     const expense = expenseList[i];
 
     return `
       <tr>
-        <td>${x ? i + 1 : ''}</td>
-        <td>${x ? esc(x.item) : ''}</td>
-        <td>${x ? esc(x.lot) : ''}</td>
-        <td>${x ? esc(x.variety) : ''}</td>
-        <td>${x ? esc(x.quality) : ''}</td>
-        <td class="num">${x ? x.pati : ''}</td>
-        <td class="num">${x ? x.dabba : ''}</td>
-        <td class="num">${x ? money(x.rate) : ''}</td>
-        <td class="num">${x ? money(x.gross) : ''}</td>
-        <td class="expense-label">${expense ? esc(expense[0]) : ''}</td>
-        <td class="expense-value">${
-          expense ? money(expense[1]) : ''
-        }</td>
+        <td class="inv-sl">${item ? i + 1 : ''}</td>
+        <td>${item ? esc(item.item) : ''}</td>
+        <td>${item ? esc([item.lot, item.variety, item.quality].filter(Boolean).join(' · ')) : ''}</td>
+        <td class="inv-num">${item ? item.pati : ''}</td>
+        <td class="inv-num">${item ? item.dabba : ''}</td>
+        <td class="inv-num">${item ? money(item.rate) : ''}</td>
+        <td class="inv-num">${item ? money(item.gross) : ''}</td>
+        <td class="inv-exp-label">${expense ? esc(expense[0]) : ''}</td>
+        <td class="inv-exp-amount">${expense ? money(expense[1]) : ''}</td>
       </tr>
     `;
   }).join('');
 
+  const blankRows = `
+    <tr class="inv-spacer">
+      <td></td><td></td><td></td><td></td><td></td>
+      <td></td><td></td><td></td><td></td>
+    </tr>
+  `;
+
+  $('receipt').className = 'receipt invoice-page';
+
   $('receipt').innerHTML = `
-    <div class="r-head">
-      <span class="r-mark">Trade mark: ${esc(s.trademark)}</span>
-      <span class="r-original">${esc(s.receiptLabel || 'Original')}</span>
-      <div class="r-company">${esc(s.company)}</div>
-      <div class="r-address">${esc(s.companyAddress)}</div>
-      <div class="r-phone">
-        PHONE OFF. ${esc(s.officePhone)}
-        &nbsp;&nbsp; MOB. ${esc(s.mobilePhone)}
+    <div class="invoice-header">
+      <div class="inv-trademark">
+        Trade mark: ${esc(s.trademark || '')}
+      </div>
+
+      <div class="inv-agency">
+        <h1>${esc(s.company || '')}</h1>
+        <p>${esc(s.companyAddress || '')}</p>
+        <p>PHONE OFF.: ${esc(s.officePhone || '')}</p>
+        <p>MOB.: ${esc(s.mobilePhone || '')}</p>
+      </div>
+
+      <div class="inv-header-right">
+        ${esc(s.receiptLabel || 'Original')}
       </div>
     </div>
 
-    <div class="r-title">SALE PROCEED</div>
-
-    <div class="r-info">
-      <div class="info-line">
-        <b>Name:</b><span>${esc(s.customer)}</span>
-      </div>
-      <div class="info-line right">
-        <b>Watak No.:</b><span>${esc(s.watak)}</span>
-      </div>
-
-      <div class="info-line">
-        <b>Address:</b><span>${esc(s.address)}</span>
-      </div>
-      <div class="info-line right">
-        <b>Date:</b><span>${dateFmt(s.date)}</span>
-      </div>
-
-      <div class="info-line">
-        <b>Sub.Grw.:</b><span>${esc(s.subgroup)}</span>
-      </div>
-      <div class="info-line right">
-        <b>Truck/Wagon No.:</b><span>${esc(s.truck)}</span>
-      </div>
-
-      <div></div>
-      <div class="info-line right">
-        <b>Challan No.:</b><span>${esc(s.challan)}</span>
-      </div>
-
-      <div></div>
-      <div class="info-line right">
-        <b>Total Qty:</b><span>${s.totalQty}</span>
-      </div>
+    <div class="inv-title">
+      <div class="inv-title-spacer"></div>
+      <h2>SALE PROCEED</h2>
+      <div class="inv-copy">${esc(s.receiptLabel || 'Original')}</div>
     </div>
 
-    <table class="r-table r-main-table">
-      <colgroup>
-        <col style="width:3%">
-        <col style="width:7%">
-        <col style="width:8%">
-        <col style="width:10%">
-        <col style="width:8%">
-        <col style="width:5%">
-        <col style="width:5%">
-        <col style="width:8%">
-        <col style="width:12%">
-        <col style="width:24%">
-        <col style="width:10%">
-      </colgroup>
+    <section class="inv-meta">
+      <div class="inv-meta-col">
+        <div class="inv-meta-row">
+          <span class="inv-label">Name</span>
+          <span>:</span>
+          <span class="inv-value">${esc(s.customer)}</span>
+        </div>
+        <div class="inv-meta-row">
+          <span class="inv-label">Address</span>
+          <span>:</span>
+          <span class="inv-value">${esc(s.address || '')}</span>
+        </div>
+        <div class="inv-meta-row">
+          <span class="inv-label">Sub. Grw.</span>
+          <span>:</span>
+          <span class="inv-value">${esc(s.subgroup || '')}</span>
+        </div>
+      </div>
 
-      <thead>
+      <div class="inv-meta-col">
+        <div class="inv-meta-row">
+          <span class="inv-label">Watak No.</span>
+          <span>:</span>
+          <span class="inv-value">${esc(s.watak || '')}</span>
+        </div>
+        <div class="inv-meta-row">
+          <span class="inv-label">Date</span>
+          <span>:</span>
+          <span class="inv-value">${dateFmt(s.date)}</span>
+        </div>
+        <div class="inv-meta-row">
+          <span class="inv-label">Truck/Wagon No.</span>
+          <span>:</span>
+          <span class="inv-value">${esc(s.truck || '')}</span>
+        </div>
+        <div class="inv-meta-row">
+          <span class="inv-label">Challan No.</span>
+          <span>:</span>
+          <span class="inv-value">${esc(s.challan || '')}</span>
+        </div>
+        <div class="inv-meta-row">
+          <span class="inv-label">Total Qty</span>
+          <span>:</span>
+          <span class="inv-value">${s.totalQty}</span>
+        </div>
+      </div>
+    </section>
+
+    <div class="inv-table-wrap">
+      <table class="inv-table">
+        <colgroup>
+          <col style="width:5%">
+          <col style="width:12%">
+          <col style="width:19%">
+          <col style="width:7%">
+          <col style="width:7%">
+          <col style="width:10%">
+          <col style="width:13%">
+          <col style="width:15%">
+          <col style="width:12%">
+        </colgroup>
+
+        <thead>
+          <tr>
+            <th>Sl.</th>
+            <th>Item</th>
+            <th>Variety / Quality</th>
+            <th>Pati</th>
+            <th>Dabba</th>
+            <th>Rate</th>
+            <th>Gross</th>
+            <th>Expenses</th>
+            <th>Amount</th>
+          </tr>
+        </thead>
+
+        <tbody class="items-area">
+          ${tableRows}
+          ${blankRows}
+        </tbody>
+      </table>
+    </div>
+
+    <div class="inv-bottom">
+      <table class="inv-totals">
         <tr>
-          <th>Sl.</th>
-          <th>Item</th>
-          <th>Lot</th>
-          <th>Variety</th>
-          <th>Quality</th>
-          <th class="num">Pati</th>
-          <th class="num">Dabba</th>
-          <th class="num">Rate</th>
-          <th class="num">Gross</th>
-          <th>Expenses</th>
-          <th class="num">Amount</th>
-        </tr>
-      </thead>
-
-      <tbody>${rows}</tbody>
-
-      <tfoot>
-        <tr>
-          <td colspan="5">Total Pati: ${s.pati}</td>
-          <td colspan="2">Dabba: ${s.dabba}</td>
-          <td colspan="2" class="grand-total">
-            Gross: ₹${money(s.gross)}
+          <td class="inv-qty">
+            <div>Total Pati: ${s.pati}</div>
+            <div>Total Dabba: ${s.dabba}</div>
+            <div>Total Quantity: ${s.totalQty}</div>
           </td>
-          <td>Total Expenses</td>
-          <td class="num">-₹${money(s.expenses)}</td>
+          <td>
+            <div class="inv-summary-row">
+              <span>Total Gross</span>
+              <span>₹${money(s.gross)}</span>
+            </div>
+            <div class="inv-summary-row inv-expenses">
+              <span>Total Expenses</span>
+              <span>-₹${money(s.expenses)}</span>
+            </div>
+            <div class="inv-summary-row inv-net">
+              <span>NET AMOUNT</span>
+              <span>₹${money(s.net)}</span>
+            </div>
+          </td>
         </tr>
-        <tr>
-          <td colspan="9">Total Quantity: ${s.totalQty}</td>
-          <td class="net-label">NET AMOUNT</td>
-          <td class="net-value num">₹${money(s.net)}</td>
-        </tr>
-      </tfoot>
-    </table>
+      </table>
 
-    <div class="r-words">
-      Rs. ${numberWords(s.net)} ONLY
-    </div>
+      <div class="inv-words">
+        Rs.: ${numberWords(s.net)} ONLY
+      </div>
 
-    <div class="r-terms">
-      <b>Remarks:</b><br><br>
-      <b>Terms &amp; Conditions:</b><br>
-      ${terms}
-    </div>
+      <div class="inv-remarks">
+        <strong>Remarks :-</strong>
+      </div>
 
-    <div class="r-footer">
-      <span></span>
-      <b>For ${esc(s.company)}</b>
-    </div>
+      <footer class="inv-footer">
+        <div class="inv-terms">
+          <h3>Terms &amp; Conditions :-</h3>
+          <ol>
+            ${terms.map(t => `<li>${esc(t)}</li>`).join('')}
+          </ol>
+        </div>
 
-    <div class="r-software">
-      Software By: Mystic Creations /
-      Phone &amp; WhatsApp: +91 9906869465 /
-      Email: mysto05@proton.me
+        <div class="inv-sign">
+          <div>For ${esc(s.company || '')}</div>
+          <div class="inv-sign-line">Authorized Signatory</div>
+        </div>
+      </footer>
+
+      <div class="inv-credit">
+        Software By: Mystic Creations |
+        Phone &amp; WhatsApp: +91 9906869465 |
+        Email: mysto05@proton.me
+      </div>
     </div>
   `;
 
   window.print();
   recordDemoPrint();
 }
+
 
 const LICENCE_API='https://htduckjlhryknthvdnye.supabase.co/functions/v1/hyper-processor';
 const LICENCE_KEY='mc_mandi_licence_v1', DEVICE_KEY='mc_mandi_device_v1', DEMO_PRINTS_KEY='mc_mandi_demo_prints_v1', DEMO_LIMIT=2;
