@@ -13,6 +13,173 @@
 
 #licenseGate{display:none;background:#fff;border:1px solid var(--line);border-radius:15px;padding:16px;margin-bottom:14px}body.license-locked main>*:not(#licenseGate){display:none!important}body.license-locked #licenseGate{display:block!important}.license-price{font-size:28px;font-weight:800;color:var(--green)}.license-actions{display:grid;grid-template-columns:1fr;gap:9px}.license-message{font-size:13px;margin-top:8px;color:#a12620;overflow-wrap:anywhere}.qr-wrap{display:flex;flex-direction:column;align-items:center;gap:8px;padding:12px;background:#f7faf8;border-radius:12px;margin:12px 0}.qr-wrap img{width:190px;max-width:100%;height:auto;object-fit:contain}.demo-banner{font-size:12px;background:#e9f5ee;border:1px solid #cce3d4;border-radius:10px;padding:8px;margin-bottom:12px}
 
+/* Sale Proceed: full-page, mandi-style printed report */
+@media print {
+  @page {
+    size: A4 portrait;
+    margin: 9mm;
+  }
+
+  #printSheet {
+    display: block !important;
+    width: 100%;
+  }
+
+  .receipt {
+    height: 279mm;
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    font: 9px Arial, sans-serif;
+    color: #222;
+  }
+
+  .r-head,
+  .r-title,
+  .r-info {
+    flex-shrink: 0;
+  }
+
+  .r-company {
+    color: #159447 !important;
+    font-size: 17px;
+  }
+
+  .r-address {
+    color: #b020a0 !important;
+  }
+
+  .r-title {
+    background: #e5e5e5 !important;
+    border: 1px solid #bbb;
+    padding: 4px;
+    margin: 3px 0;
+  }
+
+  .r-info {
+    padding: 4px 0;
+  }
+
+  .r-main-table {
+    width: 100%;
+    flex: 1 1 auto;
+    min-height: 0;
+    display: flex;
+    flex-direction: column;
+    border-collapse: collapse;
+    table-layout: fixed;
+    margin: 2px 0 0;
+  }
+
+  .r-main-table thead,
+  .r-main-table tfoot {
+    display: table;
+    width: 100%;
+    flex-shrink: 0;
+    table-layout: fixed;
+  }
+
+  .r-main-table tbody {
+    display: flex;
+    flex: 1 1 auto;
+    flex-direction: column;
+    min-height: 0;
+    width: 100%;
+  }
+
+  .r-main-table tbody tr {
+    display: table;
+    table-layout: fixed;
+    width: 100%;
+    flex: 1 1 0;
+    height: auto !important;
+    min-height: 0;
+  }
+
+  .r-main-table th,
+  .r-main-table td {
+    border: 1px solid #ccc;
+    padding: 2px;
+    vertical-align: middle;
+    overflow-wrap: anywhere;
+  }
+
+  .r-main-table th {
+    color: #b02020;
+    background: #f3f3f3 !important;
+    font-size: 7.5px;
+  }
+
+  .r-main-table .num {
+    text-align: right;
+    white-space: nowrap;
+  }
+
+  .r-main-table .expense-label {
+    border-left: 1px solid #999;
+  }
+
+  .r-main-table .expense-value {
+    text-align: right;
+    white-space: nowrap;
+  }
+
+  .r-main-table tfoot td {
+    border: 1px solid #ccc;
+    font-weight: bold;
+    padding: 4px 3px;
+  }
+
+  .r-main-table tfoot .grand-total {
+    color: #b02020;
+    text-align: right;
+  }
+
+  .r-main-table tfoot .net-label,
+  .r-main-table tfoot .net-value {
+    background: #dedede !important;
+    color: #b020a0;
+    font-size: 11px;
+    font-weight: bold;
+  }
+
+  .r-words,
+  .r-terms,
+  .r-footer,
+  .r-software {
+    flex-shrink: 0;
+  }
+
+  .r-words {
+    margin: 4px 0;
+    padding: 3px 0;
+    color: #2446a1;
+    border-bottom: 1px solid #ccc;
+  }
+
+  .r-terms {
+    border: 1px solid #ccc;
+    padding: 5px;
+    font-size: 8px;
+    line-height: 1.4;
+  }
+
+  .r-footer {
+    margin-top: auto;
+    min-height: 20px;
+    padding-top: 4px;
+  }
+
+  .r-software {
+    border-top: 1px solid #aaa;
+    margin-top: 5px;
+    padding-top: 4px;
+    font-size: 7px;
+    color: #a020a0;
+  }
+}
+
 </style>
 </head>
 <body>
@@ -89,7 +256,183 @@ function renderSaved(){let list=[];try{list=JSON.parse(localStorage.getItem(SALE
 function loadSale(s){['company','companyAddress','officePhone','mobilePhone','trademark','receiptLabel','customer','address','date','truck','challan','subgroup','nextWatak','terms'].forEach(k=>{if($(k))$(k).value=s[k]??''});$('defaultCommission').value=s.defaultCommission??6;$('freightPerPati').value=s.freightPerPati??0;$('labourPerPati').value=s.labourPerPati??5;$('defaultPostage').value=s.defaultPostage??10;$('otherLabel').value=s.otherLabel||'';$('otherExpense').value=s.otherExpense||0;$('items').innerHTML='';itemCounter=0;(s.items||[]).forEach(x=>addItem(x));if(!$('items').children.length)addItem();renderTotals();window.scrollTo({top:0,behavior:'smooth'})}
 function numberWords(value){let n=Math.round(Math.abs(value));if(n===0)return'ZERO';const a=['','ONE','TWO','THREE','FOUR','FIVE','SIX','SEVEN','EIGHT','NINE','TEN','ELEVEN','TWELVE','THIRTEEN','FOURTEEN','FIFTEEN','SIXTEEN','SEVENTEEN','EIGHTEEN','NINETEEN'],b=['','','TWENTY','THIRTY','FORTY','FIFTY','SIXTY','SEVENTY','EIGHTY','NINETY'];function under(x){if(x<20)return a[x];if(x<100)return b[Math.floor(x/10)]+(x%10?' '+a[x%10]:'');return a[Math.floor(x/100)]+' HUNDRED'+(x%100?' '+under(x%100):'')}let out='';for(const [v,name] of [[10000000,'CRORE'],[100000,'LAKH'],[1000,'THOUSAND'],[1,'']])if(n>=v){const q=Math.floor(n/v);out+=(out?' ':'')+under(q)+(name?' '+name:'');n%=v}return (value<0?'MINUS ':'')+out.trim()}
 function dateFmt(s){if(!s)return'';const [y,m,d]=s.split('-');return `${d}/${m}/${y}`}
-function preparePrint(){if(document.body.classList.contains('license-locked')){lockForPayment();return}const s=getSale();if(!s.customer){alert('Please enter customer name first.');return}const expenseList=[['COMMISSION ('+s.defaultCommission+'%)',s.commission],['FREIGHT (₹'+money(s.freightPerPati)+'/Pati)',s.freight],['LABOUR (₹'+money(s.labourPerPati)+'/Pati)',s.labour],['POSTAGE',s.postage],...(s.other?[[s.otherLabel||'OTHER EXPENSE',s.other]]:[])];const rows=s.items.map((x,i)=>`<tr><td>${i+1}</td><td>${esc(x.item)}</td><td>${esc(x.lot)}</td><td>${esc(x.variety)}</td><td>${esc(x.quality)}</td><td class="num">${x.pati}</td><td class="num">${x.dabba}</td><td class="num">${money(x.rate)}</td><td class="num">${money(x.gross)}</td></tr>`).join('');const terms=(s.terms||'').split(/\r?\n/).filter(Boolean).map((t,i)=>(i+1)+'. '+esc(t)).join('<br>');$('receipt').innerHTML=`<div class="r-head"><span class="r-mark">Trade mark: ${esc(s.trademark)}</span><span class="r-original">${esc(s.receiptLabel||'Original')}</span><div class="r-company">${esc(s.company)}</div><div class="r-address">${esc(s.companyAddress)}</div><div class="r-phone">PHONE OFF. ${esc(s.officePhone)} &nbsp;&nbsp; MOB. ${esc(s.mobilePhone)}</div></div><div class="r-title">SALE PROCEED</div><div class="r-info"><div class="info-line"><b>Name:</b><span>${esc(s.customer)}</span></div><div class="info-line right"><b>Watak No.:</b><span>${esc(s.watak)}</span></div><div class="info-line"><b>Address:</b><span>${esc(s.address)}</span></div><div class="info-line right"><b>Date:</b><span>${dateFmt(s.date)}</span></div><div class="info-line"><b>Sub.Grw.:</b><span>${esc(s.subgroup)}</span></div><div class="info-line right"><b>Truck/Wagon No.:</b><span>${esc(s.truck)}</span></div><div></div><div class="info-line right"><b>Challan No.:</b><span>${esc(s.challan)}</span></div><div></div><div class="info-line right"><b>Total Qty:</b><span>${s.totalQty}</span></div></div><table class="r-table"><colgroup><col style="width:4%"><col style="width:9%"><col style="width:9%"><col style="width:13%"><col style="width:10%"><col style="width:8%"><col style="width:8%"><col style="width:12%"><col style="width:13%"></colgroup><thead><tr><th>Sl.</th><th>Item</th><th>Lot</th><th>Variety</th><th>Quality</th><th class="num">Pati</th><th class="num">Dabba</th><th class="num">Rate</th><th class="num">Gross</th></tr></thead><tbody>${rows}</tbody><tfoot><tr><td colspan="5">Total</td><td class="num">${s.pati}</td><td class="num">${s.dabba}</td><td></td><td class="num">${money(s.gross)}</td></tr></tfoot></table><div class="r-summary"><div><div class="r-totalrow"><b>Total Pati:</b><b>${s.pati}</b></div><div class="r-totalrow"><b>Total Dabba:</b><b>${s.dabba}</b></div><div class="r-totalrow"><b>Total Quantity:</b><b>${s.totalQty}</b></div><div class="r-totalrow"><b>Total Gross:</b><b>₹${money(s.gross)}</b></div></div><div class="r-totalrows"><div class="r-expense-title">EXPENSES</div>${expenseList.map(e=>`<div class="r-totalrow"><span>${esc(e[0])}</span><span>₹${money(e[1])}</span></div>`).join('')}<div class="r-totalrow"><b>Total Expenses</b><b>-₹${money(s.expenses)}</b></div><div class="r-totalrow r-net"><span>NET AMOUNT</span><span>₹${money(s.net)}</span></div></div></div><div class="r-words">Rs. ${numberWords(s.net)} ONLY</div><div class="r-terms"><b>Remarks:</b><br><br><b>Terms &amp; Conditions:</b><br>${terms}</div><div class="r-footer"><span></span><b>For ${esc(s.company)}</b></div><div class="r-software">Software By: Mystic Creations / Phone &amp; WhatsApp: +91 9906869465 / Email: mysto05@proton.me</div>`;window.print();recordDemoPrint()}
+
+function preparePrint() {
+  if (document.body.classList.contains('license-locked')) {
+    lockForPayment();
+    return;
+  }
+
+  const s = getSale();
+
+  if (!s.customer) {
+    alert('Please enter customer name first.');
+    return;
+  }
+
+  const expenseList = [
+    ['COMMISSION (' + s.defaultCommission + '%)', s.commission],
+    ['FREIGHT (₹' + money(s.freightPerPati) + '/Pati)', s.freight],
+    ['LABOUR (₹' + money(s.labourPerPati) + '/Pati)', s.labour],
+    ['POSTAGE', s.postage],
+    ...(s.other ? [[s.otherLabel || 'OTHER EXPENSE', s.other]] : [])
+  ];
+
+  const terms = (s.terms || '')
+    .split(/\r?\n/)
+    .filter(Boolean)
+    .map((t, i) => (i + 1) + '. ' + esc(t))
+    .join('<br>');
+
+  // Keep enough rows to extend the table down the A4 page.
+  const rowCount = Math.max(32, s.items.length, expenseList.length);
+
+  const rows = Array.from({ length: rowCount }, (_, i) => {
+    const x = s.items[i];
+    const expense = expenseList[i];
+
+    return `
+      <tr>
+        <td>${x ? i + 1 : ''}</td>
+        <td>${x ? esc(x.item) : ''}</td>
+        <td>${x ? esc(x.lot) : ''}</td>
+        <td>${x ? esc(x.variety) : ''}</td>
+        <td>${x ? esc(x.quality) : ''}</td>
+        <td class="num">${x ? x.pati : ''}</td>
+        <td class="num">${x ? x.dabba : ''}</td>
+        <td class="num">${x ? money(x.rate) : ''}</td>
+        <td class="num">${x ? money(x.gross) : ''}</td>
+        <td class="expense-label">${expense ? esc(expense[0]) : ''}</td>
+        <td class="expense-value">${
+          expense ? money(expense[1]) : ''
+        }</td>
+      </tr>
+    `;
+  }).join('');
+
+  $('receipt').innerHTML = `
+    <div class="r-head">
+      <span class="r-mark">Trade mark: ${esc(s.trademark)}</span>
+      <span class="r-original">${esc(s.receiptLabel || 'Original')}</span>
+      <div class="r-company">${esc(s.company)}</div>
+      <div class="r-address">${esc(s.companyAddress)}</div>
+      <div class="r-phone">
+        PHONE OFF. ${esc(s.officePhone)}
+        &nbsp;&nbsp; MOB. ${esc(s.mobilePhone)}
+      </div>
+    </div>
+
+    <div class="r-title">SALE PROCEED</div>
+
+    <div class="r-info">
+      <div class="info-line">
+        <b>Name:</b><span>${esc(s.customer)}</span>
+      </div>
+      <div class="info-line right">
+        <b>Watak No.:</b><span>${esc(s.watak)}</span>
+      </div>
+
+      <div class="info-line">
+        <b>Address:</b><span>${esc(s.address)}</span>
+      </div>
+      <div class="info-line right">
+        <b>Date:</b><span>${dateFmt(s.date)}</span>
+      </div>
+
+      <div class="info-line">
+        <b>Sub.Grw.:</b><span>${esc(s.subgroup)}</span>
+      </div>
+      <div class="info-line right">
+        <b>Truck/Wagon No.:</b><span>${esc(s.truck)}</span>
+      </div>
+
+      <div></div>
+      <div class="info-line right">
+        <b>Challan No.:</b><span>${esc(s.challan)}</span>
+      </div>
+
+      <div></div>
+      <div class="info-line right">
+        <b>Total Qty:</b><span>${s.totalQty}</span>
+      </div>
+    </div>
+
+    <table class="r-table r-main-table">
+      <colgroup>
+        <col style="width:3%">
+        <col style="width:7%">
+        <col style="width:8%">
+        <col style="width:10%">
+        <col style="width:8%">
+        <col style="width:5%">
+        <col style="width:5%">
+        <col style="width:8%">
+        <col style="width:12%">
+        <col style="width:24%">
+        <col style="width:10%">
+      </colgroup>
+
+      <thead>
+        <tr>
+          <th>Sl.</th>
+          <th>Item</th>
+          <th>Lot</th>
+          <th>Variety</th>
+          <th>Quality</th>
+          <th class="num">Pati</th>
+          <th class="num">Dabba</th>
+          <th class="num">Rate</th>
+          <th class="num">Gross</th>
+          <th>Expenses</th>
+          <th class="num">Amount</th>
+        </tr>
+      </thead>
+
+      <tbody>${rows}</tbody>
+
+      <tfoot>
+        <tr>
+          <td colspan="5">Total Pati: ${s.pati}</td>
+          <td colspan="2">Dabba: ${s.dabba}</td>
+          <td colspan="2" class="grand-total">
+            Gross: ₹${money(s.gross)}
+          </td>
+          <td>Total Expenses</td>
+          <td class="num">-₹${money(s.expenses)}</td>
+        </tr>
+        <tr>
+          <td colspan="9">Total Quantity: ${s.totalQty}</td>
+          <td class="net-label">NET AMOUNT</td>
+          <td class="net-value num">₹${money(s.net)}</td>
+        </tr>
+      </tfoot>
+    </table>
+
+    <div class="r-words">
+      Rs. ${numberWords(s.net)} ONLY
+    </div>
+
+    <div class="r-terms">
+      <b>Remarks:</b><br><br>
+      <b>Terms &amp; Conditions:</b><br>
+      ${terms}
+    </div>
+
+    <div class="r-footer">
+      <span></span>
+      <b>For ${esc(s.company)}</b>
+    </div>
+
+    <div class="r-software">
+      Software By: Mystic Creations /
+      Phone &amp; WhatsApp: +91 9906869465 /
+      Email: mysto05@proton.me
+    </div>
+  `;
+
+  window.print();
+  recordDemoPrint();
+}
 
 const LICENCE_API='https://htduckjlhryknthvdnye.supabase.co/functions/v1/hyper-processor';
 const LICENCE_KEY='mc_mandi_licence_v1', DEVICE_KEY='mc_mandi_device_v1', DEMO_PRINTS_KEY='mc_mandi_demo_prints_v1', DEMO_LIMIT=2;
