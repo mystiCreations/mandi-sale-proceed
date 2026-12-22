@@ -103,7 +103,133 @@ function refreshTrialState(){if(hasSavedLicence())return; if(demoPrints()>=DEMO_
 function recordDemoPrint(){if(hasSavedLicence())return;const n=demoPrints()+1;localStorage.setItem(DEMO_PRINTS_KEY,String(n));if(n>=DEMO_LIMIT){lockForPayment();showLicenseMessage('Your two free printouts have been used. Submit your payment details or activate a licence to continue.')}else{unlockApp()}}
 async function apiRequest(payload){const res=await fetch(LICENCE_API,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(payload)});let data={};try{data=await res.json()}catch(e){}if(!res.ok)throw new Error(data.error||data.message||`Request failed (${res.status})`);if(data.success===false||data.error)throw new Error(data.error||data.message||'Request failed');return data}
 function payViaUPI(){const uri="upi://pay?pa=faizhamid0512%40oksbi&pn=Mystic%20Creations&am=4999&cu=INR&tn=Annual%20Mandi%20Sale%20Proceed%20Licence";window.location.href=uri}
-async function submitPurchase(){const customerName=$('payName').value.trim(),customerPhone=$('payPhone').value.trim(),transactionReference=$('payReference').value.trim();if(!customerName||!customerPhone||!transactionReference){showLicenseMessage('Enter your name, phone number and transaction reference.');return}const btn=$('submitPaymentBtn');btn.disabled=true;btn.textContent='Submitting…';showLicenseMessage('');try{await apiRequest({action:'submit-payment',customerName,customerPhone,transactionReference});showLicenseMessage('Payment request submitted. Your licence will be issued after payment verification.',true);btn.textContent='Request Submitted'}catch(e){showLicenseMessage('Could not submit: '+e.message);btn.disabled=false;btn.textContent='Submit Payment Details'}}
+
+async function submitPurchase() {
+  const customerName = $('payName').value.trim();
+  const customerPhone = $('payPhone').value.trim();
+  const transactionReference = $('payReference').value.trim();
+
+  if (!customerName || !customerPhone || !transactionReference) {
+    showLicenseMessage(
+      'Enter your name, phone number and transaction reference.'
+    );
+    return;
+  }
+
+  const btn = $('submitPaymentBtn');
+  btn.disabled = true;
+  btn.textContent = 'Submitting…';
+  showLicenseMessage('');
+
+  try {
+    const result = await apiRequest({
+      action: 'submit-payment',
+      customerName,
+      customerPhone,
+      transactionReference
+    });
+
+    if (!result.paymentId) {
+      throw new Error('Payment ID was not returned by the server.');
+    }
+
+    // Remember the submitted payment so approval can be checked later.
+    localStorage.setItem(
+      'mc_mandi_pending_payment_v1',
+      result.paymentId
+    );
+
+    showLicenseMessage(
+      'Payment details submitted successfully. Keep this app open or return later. Your licence will activate after payment verification.',
+      true
+    );
+
+    btn.textContent = 'Request Submitted';
+
+    // Begin checking for manual approval.
+    checkPaymentApproval();
+
+  } catch (e) {
+    showLicenseMessage('Could not submit: ' + e.message);
+    btn.disabled = false;
+    btn.textContent = 'Submit Payment Details';
+  }
+}
+
+
+let paymentApprovalTimer = null;
+let checkingPaymentApproval = false;
+
+async function checkPaymentApproval() {
+  if (checkingPaymentApproval) return;
+
+  const paymentId = localStorage.getItem(
+    'mc_mandi_pending_payment_v1'
+  );
+
+  if (!paymentId) return;
+
+  checkingPaymentApproval = true;
+
+  try {
+    const result = await apiRequest({
+      action: 'payment-status',
+      paymentId
+    });
+
+    if (result.status === 'approved' && result.licenseKey) {
+      const keyField = $('activationKey');
+
+      if (!keyField) {
+        throw new Error('Licence activation field was not found.');
+      }
+
+      keyField.value = result.licenseKey;
+
+      showLicenseMessage(
+        'Payment approved! Activating your licence…',
+        true
+      );
+
+      await activateLicence();
+
+      // Your existing activation function saves LICENCE_KEY
+      // and unlocks the app when activation succeeds.
+      if (localStorage.getItem(LICENCE_KEY) === result.licenseKey) {
+        localStorage.removeItem('mc_mandi_pending_payment_v1');
+
+        if (paymentApprovalTimer) {
+          clearInterval(paymentApprovalTimer);
+          paymentApprovalTimer = null;
+        }
+
+        showLicenseMessage(
+          'Payment approved and licence activated successfully!',
+          true
+        );
+
+        return;
+      }
+    }
+  } catch (e) {
+    console.log('Payment approval check:', e.message);
+  } finally {
+    checkingPaymentApproval = false;
+  }
+
+  if (!paymentApprovalTimer) {
+    paymentApprovalTimer = setInterval(
+      checkPaymentApproval,
+      8000
+    );
+  }
+}
+
+// Resume checking if the customer reopens the app.
+checkPaymentApproval();
+
+
+  
 async function activateLicence(){const licenseKey=$('activationKey').value.trim();if(!licenseKey){showLicenseMessage('Enter your licence key.');return}const btn=document.querySelector('#licenseGate button[onclick="activateLicence()"]');if(btn){btn.disabled=true;btn.textContent='Activating…'}showLicenseMessage('');try{const data=await apiRequest({action:'activate',licenseKey,deviceId:getDeviceId()});localStorage.setItem(LICENCE_KEY,licenseKey);unlockApp();showLicenseMessage('Licence activated successfully.',true)}catch(e){showLicenseMessage('Activation failed: '+e.message)}finally{if(btn){btn.disabled=false;btn.textContent='Activate Licence'}}}
 async function verifySavedLicence(){const key=localStorage.getItem(LICENCE_KEY);if(!key){refreshTrialState();return}try{await apiRequest({action:'validate',licenseKey:key,deviceId:getDeviceId()});unlockApp()}catch(e){localStorage.removeItem(LICENCE_KEY);refreshTrialState();if(demoPrints()>=DEMO_LIMIT)showLicenseMessage('Saved licence could not be validated. Please activate a valid key.')}}
 
