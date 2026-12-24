@@ -1085,13 +1085,77 @@ checkPaymentApproval();
 
   
 async function activateLicence(){const licenseKey=$('activationKey').value.trim();if(!licenseKey){showLicenseMessage('Enter your licence key.');return}const btn=document.querySelector('#licenseGate button[onclick="activateLicence()"]');if(btn){btn.disabled=true;btn.textContent='Activating…'}showLicenseMessage('');try{const data=await apiRequest({action:'activate',licenseKey,deviceId:getDeviceId()});localStorage.setItem(LICENCE_KEY,licenseKey);unlockApp();showLicenseMessage('Licence activated successfully.',true)}catch(e){showLicenseMessage('Activation failed: '+e.message)}finally{if(btn){btn.disabled=false;btn.textContent='Activate Licence'}}}
-async function verifySavedLicence(){const key=localStorage.getItem(LICENCE_KEY);if(!key){refreshTrialState();return}try{await apiRequest({action:'validate',licenseKey:key,deviceId:getDeviceId()});unlockApp()}catch(e){localStorage.removeItem(LICENCE_KEY);refreshTrialState();if(demoPrints()>=DEMO_LIMIT)showLicenseMessage('Saved licence could not be validated. Please activate a valid key.')}}
+async function verifySavedLicence() {
+  const key = localStorage.getItem(LICENCE_KEY);
 
-loadSettings();addItem({item:'APPLE',lot:'',variety:'',quality:'',pati:'',dabba:0,rate:''});renderSaved();
+  if (!key) {
+    refreshTrialState();
+    return;
+  }
+
+  // A previously activated licence is retained for offline use.
+  if (!navigator.onLine) {
+    unlockApp();
+    return;
+  }
+
+  try {
+    await apiRequest({
+      action: 'validate',
+      licenseKey: key,
+      deviceId: getDeviceId()
+    });
+
+    unlockApp();
+
+  } catch (e) {
+    const message = String(e.message || '').toLowerCase();
+
+    const definitelyInvalid =
+      /invalid|expired|revoked|not found|device mismatch|device limit/.test(message);
+
+    if (definitelyInvalid) {
+      localStorage.removeItem(LICENCE_KEY);
+      refreshTrialState();
+      showLicenseMessage(
+        'Your licence is invalid or expired. Please activate a valid licence.'
+      );
+    } else {
+      // Network/server failure: keep the saved licence and access.
+      unlockApp();
+      console.warn('Licence verification unavailable:', e.message);
+    }
+  }
+}
+loadSettings();
+addItem({
+  item: 'APPLE',
+  lot: '',
+  variety: '',
+  quality: '',
+  pati: '',
+  dabba: 0,
+  rate: ''
+});
+renderSaved();
+
 verifySavedLicence();
-// Remove the old offline worker/cache so an earlier broken version does not keep reappearing.
-if('serviceWorker' in navigator){navigator.serviceWorker.getRegistrations().then(rs=>rs.forEach(r=>r.unregister())).catch(()=>{});}
-if('caches' in window){caches.keys().then(keys=>keys.forEach(k=>caches.delete(k))).catch(()=>{});}
+
+// Keep the service worker and offline cache.
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', function () {
+    navigator.serviceWorker.register('./service-worker.js')
+      .catch(function (error) {
+        console.error('Service worker registration failed:', error);
+      });
+  });
+}
+
+// Recheck the saved licence and pending payments when internet returns.
+window.addEventListener('online', function () {
+  verifySavedLicence();
+  checkPaymentApproval();
+});
 </script>
 </body>
 </html>
