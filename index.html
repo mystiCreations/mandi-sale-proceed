@@ -836,8 +836,8 @@ function preparePrint() {
 
   const expenseList = [
     ['COMMISSION (' + s.defaultCommission + '%)', s.commission],
-    ['FREIGHT (₹' + money(s.freightPerPati) + '/Pati)', s.freight],
-    ['LABOUR (₹' + money(s.labourPerPati) + '/Pati)', s.labour],
+    ['FREIGHT (Pati ₹' + money(s.freightPerPati) + ', Dabba ₹' + money(s.freightPerPati / 2) + ')', s.freight],
+['LABOUR (Pati ₹' + money(s.labourPerPati) + ', Dabba ₹' + money(s.labourPerPati / 2) + ')', s.labour],
     ['POSTAGE', s.postage],
     ...(s.other ? [[s.otherLabel || 'OTHER EXPENSE', s.other]] : [])
   ];
