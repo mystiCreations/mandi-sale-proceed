@@ -555,7 +555,40 @@
     page-break-inside: avoid;
   }
 }
+/* Larger, clearer sale-proceed printout */
+@media print {
+  .invoice-page {
+    font-size: 12px !important;
+  }
 
+  .agency-info,
+  .header-right {
+    font-size: 12px !important;
+  }
+
+  .title-bar {
+    font-size: 16px !important;
+  }
+
+  .meta-section {
+    font-size: 12px !important;
+  }
+
+  .main-table th {
+    font-size: 10px !important;
+  }
+
+  .main-table td {
+    font-size: 11px !important;
+  }
+
+  .totals-table,
+  .words-section,
+  .remarks-section,
+  .footer-section {
+    font-size: 11px !important;
+  }
+}
 </style>
 </head>
 <body>
