@@ -705,11 +705,109 @@ const SETTINGS_KEY='mysticMandiSettings_v3', SALES_KEY='mysticMandiSales_v3';let
 function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
 function today(){const d=new Date();return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`}
 $('date').value=today();
-function addItem(d={}){const id=++itemCounter,el=document.createElement('div');el.className='itemrow';el.dataset.id=id;el.innerHTML=`<div class="rowhead"><span>Item row ${id}</span><button type="button" class="danger" onclick="removeItem(${id})">Remove</button></div><div class="grid three"><div class="field"><label>Item</label><input data-f="item" value="${esc(d.item??'APPLE')}"></div><div class="field"><label>Lot</label><input data-f="lot" value="${esc(d.lot??'')}" placeholder="e.g. LOT A"></div><div class="field"><label>Variety</label><input data-f="variety" value="${esc(d.variety??'')}" placeholder="e.g. DELICIOUS"></div><div class="field"><label>Quality / Grade</label><input data-f="quality" value="${esc(d.quality??'')}" placeholder="e.g. G/5"></div><div class="field"><label>Pati</label><input data-f="pati" type="number" min="0" step="1" value="${d.pati??''}" oninput="renderTotals()"></div><div class="field"><label>Dabba</label><input data-f="dabba" type="number" min="0" step="1" value="${d.dabba??0}" oninput="renderTotals()"></div><div class="field"><label>Rate per Pati (₹)</label><input data-f="rate" type="number" min="0" step="0.01" value="${d.rate??''}" oninput="renderTotals()"></div></div>`;$('items').appendChild(el);renumberItems();renderTotals()}
+function addItem(d = {}) {
+  const id = ++itemCounter;
+  const el = document.createElement('div');
+  el.className = 'itemrow';
+  el.dataset.id = id;
+
+  el.innerHTML = `
+    <div class="rowhead">
+      <span>Item row ${id}</span>
+      <button type="button" class="danger"
+        onclick="removeItem(${id})">Remove</button>
+    </div>
+    <div class="grid three">
+      <div class="field">
+        <label>Item</label>
+        <input data-f="item" value="${esc(d.item ?? 'APPLE')}">
+      </div>
+      <div class="field">
+        <label>Lot</label>
+        <input data-f="lot" value="${esc(d.lot ?? '')}"
+          placeholder="e.g. LOT A">
+      </div>
+      <div class="field">
+        <label>Variety</label>
+        <input data-f="variety" value="${esc(d.variety ?? '')}"
+          placeholder="e.g. DELICIOUS">
+      </div>
+      <div class="field">
+        <label>Quality / Grade</label>
+        <input data-f="quality" value="${esc(d.quality ?? '')}"
+          placeholder="e.g. G/5">
+      </div>
+      <div class="field">
+        <label>Pati</label>
+        <input data-f="pati" type="number" min="0" step="1"
+          value="${d.pati ?? ''}" oninput="renderTotals()">
+      </div>
+      <div class="field">
+        <label>Dabba</label>
+        <input data-f="dabba" type="number" min="0" step="1"
+          value="${d.dabba ?? 0}" oninput="renderTotals()">
+      </div>
+      <div class="field">
+        <label>Rate per Pati (₹)</label>
+        <input data-f="rate" type="number" min="0" step="0.01"
+          value="${d.rate ?? ''}" oninput="renderTotals()">
+      </div>
+      <div class="field">
+        <label>Rate per Dabba (₹)</label>
+        <input data-f="dabbaRate" type="number" min="0" step="0.01"
+          value="${d.dabbaRate ?? ''}" oninput="renderTotals()">
+      </div>
+    </div>`;
+
+  $('items').appendChild(el);
+  renumberItems();
+  renderTotals();
+}
 function renumberItems(){document.querySelectorAll('.itemrow .rowhead span').forEach((e,i)=>e.textContent='Item row '+(i+1))}
 function removeItem(id){const e=document.querySelector(`.itemrow[data-id="${id}"]`);if(e)e.remove();if(!$('items').children.length)addItem();renumberItems();renderTotals()}
-function getItems(){return [...document.querySelectorAll('.itemrow')].map(e=>{const o={};e.querySelectorAll('[data-f]').forEach(x=>o[x.dataset.f]=x.value.trim());['pati','dabba','rate'].forEach(k=>o[k]=Math.max(0,Number(o[k])||0));o.gross=o.pati*o.rate;return o})}
-function calc(){const items=getItems(),gross=items.reduce((a,x)=>a+x.gross,0),pati=items.reduce((a,x)=>a+x.pati,0),dabba=items.reduce((a,x)=>a+x.dabba,0),totalQty=pati+dabba,commission=gross*num('defaultCommission')/100,freight=pati*num('freightPerPati'),labour=pati*num('labourPerPati'),postage=num('defaultPostage'),other=num('otherExpense'),expenses=commission+freight+labour+postage+other;return{items,gross,pati,dabba,totalQty,commission,freight,labour,postage,other,expenses,net:gross-expenses}}
+function getItems() {
+  return [...document.querySelectorAll('.itemrow')].map(e => {
+    const o = {};
+
+    e.querySelectorAll('[data-f]').forEach(x => {
+      o[x.dataset.f] = x.value.trim();
+    });
+
+    ['pati', 'dabba', 'rate', 'dabbaRate'].forEach(k => {
+      o[k] = Math.max(0, Number(o[k]) || 0);
+    });
+
+    o.gross = (o.pati * o.rate) + (o.dabba * o.dabbaRate);
+    return o;
+  });
+}
+function calc() {
+  const items = getItems();
+
+  const gross = items.reduce((a, x) => a + x.gross, 0);
+  const pati = items.reduce((a, x) => a + x.pati, 0);
+  const dabba = items.reduce((a, x) => a + x.dabba, 0);
+  const totalQty = pati + dabba;
+
+  const commission = gross * num('defaultCommission') / 100;
+
+  // One dabba incurs half the freight/labour of one pati.
+  const equivalentPati = pati + (dabba / 2);
+
+  const freight = equivalentPati * num('freightPerPati');
+  const labour = equivalentPati * num('labourPerPati');
+
+  const postage = num('defaultPostage');
+  const other = num('otherExpense');
+  const expenses = commission + freight + labour + postage + other;
+
+  return {
+    items, gross, pati, dabba, totalQty,
+    commission, freight, labour, postage, other,
+    expenses,
+    net: gross - expenses
+  };
+}
 function renderTotals(){const c=calc();$('totalPati').textContent=c.pati;$('totalDabba').textContent=c.dabba;$('totalQty').textContent=c.totalQty;$('totalGross').textContent='₹'+money(c.gross);$('totalExpenses').textContent='₹'+money(c.expenses);$('netAmount').textContent='₹'+money(c.net)}
 const settingIds=['company','companyAddress','officePhone','mobilePhone','trademark','receiptLabel','defaultCommission','freightPerPati','labourPerPati','defaultPostage','nextWatak','terms'];
 function saveSettingsQuiet(){const s={};settingIds.forEach(k=>s[k]=$(k).value);localStorage.setItem(SETTINGS_KEY,JSON.stringify(s))}
@@ -761,7 +859,9 @@ function preparePrint() {
         <td>${item ? esc([item.lot, item.variety, item.quality].filter(Boolean).join(' · ')) : ''}</td>
         <td class="inv-num">${item ? item.pati : ''}</td>
         <td class="inv-num">${item ? item.dabba : ''}</td>
-        <td class="inv-num">${item ? money(item.rate) : ''}</td>
+        <td class="inv-num">
+  ${item ? 'P: ' + money(item.rate) + '<br>D: ' + money(item.dabbaRate) : ''}
+</td>
         <td class="inv-num">${item ? money(item.gross) : ''}</td>
         <td class="inv-exp-label">${expense ? esc(expense[0]) : ''}</td>
         <td class="inv-exp-amount">${expense ? money(expense[1]) : ''}</td>
